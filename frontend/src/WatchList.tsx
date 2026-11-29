@@ -1,3 +1,5 @@
+import { Box } from "@chakra-ui/react";
+
 export const WatchList = () => {
-  return <> HEJ</>;
+  return <Box padding={10}> My watchlist</Box>;
 };
