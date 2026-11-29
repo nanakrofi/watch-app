@@ -8,6 +8,7 @@ type ExtendedProductGroup = ProductGroup & {
 interface WatchItem {
   image: string;
   name: string;
+  brand: string | null;
   productGroupId: string;
   price: string;
 }
@@ -72,6 +73,13 @@ const mapToWatchItem = (
 
   return {
     name: typeof productGroup.name === "string" ? productGroup.name : "",
+    brand:
+      productGroup.brand &&
+      typeof productGroup.brand === "object" &&
+      "name" in productGroup.brand &&
+      typeof productGroup.brand.name === "string"
+        ? productGroup.brand.name
+        : null,
     image:
       image && "image" in image && typeof image.image === "string"
         ? image.image
