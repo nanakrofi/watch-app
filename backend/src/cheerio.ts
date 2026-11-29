@@ -5,7 +5,7 @@ type ExtendedProductGroup = ProductGroup & {
   productGroupId?: string;
 };
 
-interface WatchItem {
+interface SpyItem {
   image: string;
   name: string;
   brand: string | null;
@@ -53,7 +53,7 @@ const extractProductGroup = async (): Promise<ExtendedProductGroup | null> => {
 
 const mapToWatchItem = (
   productGroup: ExtendedProductGroup | null,
-): WatchItem | null => {
+): SpyItem | null => {
   if (!Array.isArray(productGroup?.hasVariant)) {
     return null;
   }

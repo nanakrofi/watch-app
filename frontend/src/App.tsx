@@ -1,10 +1,10 @@
 import { Routes, Route } from "react-router";
-import { WatchList } from "./WatchList";
+import { SpyDashboard } from "./components/SpyDashboard";
 
 function App() {
   return (
     <Routes>
-      <Route index element={<WatchList />} />
+      <Route index element={<SpyDashboard />} />
     </Routes>
   );
 }
