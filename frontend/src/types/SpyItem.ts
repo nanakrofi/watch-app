@@ -3,4 +3,5 @@ export interface SpyItem {
   name: string;
   brand: string | null;
   price: string;
+  currency: string;
 }

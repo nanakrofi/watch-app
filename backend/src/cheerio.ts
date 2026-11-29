@@ -11,6 +11,7 @@ interface SpyItem {
   brand: string | null;
   productGroupId: string;
   price: string;
+  currency: string;
 }
 
 const getPage = async (url: string) => {
@@ -34,6 +35,7 @@ const extractProductGroup = async (
   extraction.each((_, element) => {
     try {
       const data = JSON.parse(page(element).text());
+      console.log(data);
 
       validateContext(data["@context"], allowedContext);
 
@@ -83,6 +85,12 @@ const mapToWatchItem = (
         : "",
     productGroupId: productGroup.productGroupId ?? "",
     price: offer?.price?.toString() ?? "",
+    currency:
+      offer &&
+      "priceCurrency" in offer &&
+      typeof offer.priceCurrency === "string"
+        ? offer.priceCurrency
+        : "",
   };
 };
 

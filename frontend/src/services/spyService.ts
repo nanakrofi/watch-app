@@ -13,6 +13,8 @@ const api: AxiosInstance = axios.create({
 export const getSpyItemPreview = async (
   url: string,
 ): Promise<SpyItem | null> => {
-  const response = await api.post<SpyItemResponse>("/watchItems/preview", url);
+  const response = await api.post<SpyItemResponse>("/spyItems/preview", {
+    url,
+  });
   return response.data.result;
 };

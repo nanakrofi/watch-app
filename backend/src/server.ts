@@ -1,8 +1,13 @@
 import express from "express";
 import { getSpyItem } from "./cheerio";
+import cors from "cors";
 
 const app = express();
-
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+  }),
+);
 app.use(express.json());
 
 app.get("/", (req, res) => {
@@ -14,6 +19,7 @@ import { StatusCodes } from "http-status-codes";
 app.post("/spyItems/preview", async (req, res) => {
   try {
     const { url } = req.body;
+    console.log(url);
     const result = await getSpyItem(url);
 
     return res.status(StatusCodes.OK).json({ result });
