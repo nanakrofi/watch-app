@@ -27,7 +27,7 @@ export const SpyPreview = ({ spyItem }: SpyPreviewProps) => {
       </Card.Body>
       <Card.Footer gap="2">
         <Button variant="solid" onClick={handleSpy}>
-          Spy
+          Yes, start spying!
         </Button>
         <Button variant="ghost" onClick={handleCancel}>
           Cancel
