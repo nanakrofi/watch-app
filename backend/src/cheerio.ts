@@ -13,11 +13,6 @@ interface SpyItem {
   price: string;
 }
 
-const testUrl: string =
-  "https://www.na-kd.com/dk/alle-kategorier/vid-maxitubekjole-offwhite-1100-012368-0260?utm_source=google&utm_source=google&utm_source=google&utm_medium=cpc&utm_medium=cpc&utm_medium=cpc&utm_campaign=dk-css-shopping-smart-GS1100-012368-0260-930&utm_campaign=dk-css-shopping-ss-br-pmax-GS&utm_campaign=dk-css-shopping-ss-br-pmax-GS&ssr=on&shopping_id_click=1100-012368-0260-930&gad_source=1&gad_campaignid=22037743374&gbraid=0AAAAAq16GPbMO-fjrh2SpIiAU5Gv-NjNE&gclid=CjwKCAiAquDXBhApEiwAoyNqBI9QdCuYbrLTC3gyHihVwSGmRzKBtMG7pszyt0_s_5UB86vsBa_MFhoCYukQAvD_BwE";
-
-const allowedContext = "https://schema.org";
-
 const getPage = async (url: string) => {
   return await cheerio.fromURL(url);
 };
@@ -28,8 +23,10 @@ const validateContext = (context: string, allowedContext: string) => {
   }
 };
 
-const extractProductGroup = async (): Promise<ExtendedProductGroup | null> => {
-  const page = await getPage(testUrl);
+const extractProductGroup = async (
+  url: string,
+): Promise<ExtendedProductGroup | null> => {
+  const page = await getPage(url);
   const extraction = page('script[type="application/ld+json"]');
 
   let productGroup: ExtendedProductGroup | null = null;
@@ -89,11 +86,11 @@ const mapToWatchItem = (
   };
 };
 
-export const getWatchItem = async () => {
-  const result = await extractProductGroup();
-  const watchItem = mapToWatchItem(result);
+const allowedContext = "https://schema.org";
 
-  return watchItem;
+export const getSpyItem = async (url: string) => {
+  const result = await extractProductGroup(url);
+  const spyItem = mapToWatchItem(result);
+
+  return spyItem;
 };
-
-getWatchItem();

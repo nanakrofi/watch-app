@@ -1,5 +1,5 @@
 import express from "express";
-import { getWatchItem } from "./cheerio";
+import { getSpyItem } from "./cheerio";
 
 const app = express();
 
@@ -11,9 +11,10 @@ app.get("/", (req, res) => {
 
 import { StatusCodes } from "http-status-codes";
 
-app.get("/watchItems", async (req, res) => {
+app.post("/spyItems/preview", async (req, res) => {
   try {
-    const result = await getWatchItem();
+    const { url } = req.body;
+    const result = await getSpyItem(url);
 
     return res.status(StatusCodes.OK).json({ result });
   } catch (error) {

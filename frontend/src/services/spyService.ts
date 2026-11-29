@@ -10,7 +10,9 @@ const api: AxiosInstance = axios.create({
   timeout: 5000,
 });
 
-export const getSpyItem = async (): Promise<SpyItem | null> => {
-  const response = await api.get<SpyItemResponse>("/watchItems");
+export const getSpyItemPreview = async (
+  url: string,
+): Promise<SpyItem | null> => {
+  const response = await api.post<SpyItemResponse>("/watchItems/preview", url);
   return response.data.result;
 };

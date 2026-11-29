@@ -1,10 +1,19 @@
+import { getSpyItemPreview } from "@/services/spyService";
 import { Button, Field, Input, Stack } from "@chakra-ui/react";
+import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 
 export const SpyInput = () => {
   const [url, setUrl] = useState("");
   const [isError, setIsError] = useState(false);
-  console.log(url);
+
+  const { mutate, data, error, isPending } = useMutation({
+    mutationFn: getSpyItemPreview,
+  });
+
+  console.log(data);
+  console.log(error);
+  console.log(isPending);
 
   const handleOnSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -12,7 +21,7 @@ export const SpyInput = () => {
     setIsError(!trimmedUrl);
 
     if (trimmedUrl) {
-      console.log("Submitting url:", trimmedUrl);
+      mutate(trimmedUrl);
     }
   };
 
