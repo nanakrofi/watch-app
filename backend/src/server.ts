@@ -50,9 +50,9 @@ app.get("/spies/:id", async (req, res) => {
     const result = await getSpyItem(numberId);
     return res.status(StatusCodes.OK).json(result);
   } catch (error) {
-    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+    return res.status(StatusCodes.NOT_FOUND).json({
       message:
-        error instanceof Error ? error.message : "Failed to get spy item",
+        error instanceof Error ? error.message : "Failed to find spy item",
     });
   }
 });
