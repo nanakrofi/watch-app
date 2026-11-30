@@ -8,7 +8,7 @@ model SpyItem {
   brand        String?
   currency     String?
   startedPrice Decimal
-  priceLogs    PriceLog[]
+  priceLogs    PriceLog[]?
   createdAt    DateTime   @default(now()) @onCreate(now())
   updatedAt    temporal.UpdatedAt
 }

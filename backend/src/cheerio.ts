@@ -5,7 +5,7 @@ type ExtendedProductGroup = ProductGroup & {
   productGroupId?: string;
 };
 
-interface SpyItem {
+export interface SpyItem {
   image: string;
   name: string;
   brand: string | null;

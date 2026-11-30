@@ -1,5 +1,4 @@
 import express from "express";
-import { getSpyItem } from "./cheerio";
 import cors from "cors";
 
 const app = express();
@@ -15,6 +14,7 @@ app.get("/", (req, res) => {
 });
 
 import { StatusCodes } from "http-status-codes";
+import { createSpyItem, getSpyItem } from "./spyService.js";
 
 app.post("/spyItems/preview", async (req, res) => {
   try {
@@ -26,6 +26,33 @@ app.post("/spyItems/preview", async (req, res) => {
   } catch (error) {
     return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       message: error instanceof Error ? error.message : "Something went wrong",
+    });
+  }
+});
+
+app.post("/spies", async (req, res) => {
+  const spyItem = req.body;
+  try {
+    const result = await createSpyItem(spyItem);
+    return res.status(StatusCodes.OK).json({ result });
+  } catch (error) {
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      message:
+        error instanceof Error ? error.message : "Failed to create spy item",
+    });
+  }
+});
+
+app.get("/spies/:id", async (req, res) => {
+  const id = req.params.id;
+  try {
+    const numberId = Number(id);
+    const result = await getSpyItem(numberId);
+    return res.status(StatusCodes.OK).json(result);
+  } catch (error) {
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      message:
+        error instanceof Error ? error.message : "Failed to get spy item",
     });
   }
 });
