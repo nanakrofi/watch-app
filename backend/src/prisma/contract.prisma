@@ -1,0 +1,23 @@
+// use prisma-8
+
+model SpyItem {
+  id           Int        @id @default(autoincrement())
+  name         String
+  sku          String     @unique
+  image        String?
+  brand        String?
+  currency     String?
+  startedPrice Decimal
+  priceLogs    PriceLog[]
+  createdAt    DateTime   @default(now()) @onCreate(now())
+  updatedAt    temporal.UpdatedAt
+}
+
+model PriceLog {
+  id        Int      @id @default(autoincrement())
+  price     Decimal
+  spyItemId Int
+  spyItem   SpyItem  @relation(fields: [spyItemId], references: [id])
+  createdAt DateTime @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+}
