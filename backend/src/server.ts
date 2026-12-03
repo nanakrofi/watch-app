@@ -14,13 +14,14 @@ app.get("/", (req, res) => {
 });
 
 import { StatusCodes } from "http-status-codes";
-import { createSpyItem, getSpyItem } from "./spyService.js";
+import { createSpyItem, getSpyItem, getSpyItems } from "./spyService.js";
+import { getSpyExtraction } from "./cheerio.js";
 
 app.post("/spyItems/preview", async (req, res) => {
   try {
     const { url } = req.body;
     console.log(url);
-    const result = await getSpyItem(url);
+    const result = await getSpyExtraction(url);
 
     return res.status(StatusCodes.OK).json({ result });
   } catch (error) {
@@ -53,6 +54,18 @@ app.get("/spies/:id", async (req, res) => {
     return res.status(StatusCodes.NOT_FOUND).json({
       message:
         error instanceof Error ? error.message : "Failed to find spy item",
+    });
+  }
+});
+
+app.get("/spyItems", async (req, res) => {
+  try {
+    const result = await getSpyItems();
+    return res.status(StatusCodes.OK).json({result});
+  } catch (error) {
+    return res.status(StatusCodes.NOT_FOUND).json({
+      message:
+        error instanceof Error ? error.message : "No spy items available",
     });
   }
 });

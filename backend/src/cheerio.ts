@@ -96,7 +96,7 @@ const mapToWatchItem = (
 
 const allowedContext = "https://schema.org";
 
-export const getSpyItem = async (url: string) => {
+export const getSpyExtraction = async (url: string) => {
   const result = await extractProductGroup(url);
   const spyItem = mapToWatchItem(result);
 

@@ -15,3 +15,7 @@ export const createSpyItem = async (spyItem: SpyItem) => {
 export const getSpyItem = async (id: number) => {
   return db.orm.public.SpyItem.where({ id }).first();
 };
+
+export const getSpyItems = async () => {
+  return db.orm.public.SpyItem.all();
+};
