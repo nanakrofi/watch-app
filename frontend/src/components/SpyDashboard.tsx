@@ -7,7 +7,7 @@ import { SpyCard } from "./spyCard";
 
 export const SpyDashboard = () => {
   const { data, isLoading, error } = useQuery({
-    queryKey: ["spyItems"],
+    queryKey: ["spies"],
     queryFn: getSpyItems,
   });
 

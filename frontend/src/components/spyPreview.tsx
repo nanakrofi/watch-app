@@ -1,14 +1,18 @@
 import { Button, Card, Image, Text } from "@chakra-ui/react";
 import type { SpyItem } from "@/types/SpyItem";
 import { dialog } from "./popover";
+import { useQueryClient } from "@tanstack/react-query";
 
 interface SpyPreviewProps {
   spyItem: SpyItem;
 }
+const queryClient = useQueryClient();
 
 export const SpyPreview = ({ spyItem }: SpyPreviewProps) => {
   const handleSpy = () => {
     console.log("spy");
+    dialog.close("a", "");
+    queryClient.invalidateQueries({ queryKey: ["spies"] });
   };
 
   const handleCancel = () => {

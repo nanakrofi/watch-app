@@ -17,19 +17,19 @@ const api: AxiosInstance = axios.create({
 export const getSpyItemPreview = async (
   url: string,
 ): Promise<SpyItem | null> => {
-  const response = await api.post<SpyItemResponse>("/spyItems/preview", {
+  const response = await api.post<SpyItemResponse>("/spies/preview", {
     url,
   });
   return response.data.result;
 };
 
 export const getSpyItem = async (id: string): Promise<SpyItem | null> => {
-  const response = await api.get<SpyItemResponse>(`/spyItems/${id}`);
+  const response = await api.get<SpyItemResponse>(`/spies/${id}`);
   return response.data.result;
 };
 
 export const getSpyItems = async (): Promise<SpyItem[] | null> => {
-  const response = await api.get<SpyItemsResponse>("/spyItems");
+  const response = await api.get<SpyItemsResponse>("/spies");
   console.log(response.data.result);
   return response.data.result;
 };

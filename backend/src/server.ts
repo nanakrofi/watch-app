@@ -17,7 +17,7 @@ import { StatusCodes } from "http-status-codes";
 import { createSpyItem, getSpyItem, getSpyItems } from "./spyService.js";
 import { getSpyExtraction } from "./cheerio.js";
 
-app.post("/spyItems/preview", async (req, res) => {
+app.post("/spies/preview", async (req, res) => {
   try {
     const { url } = req.body;
     console.log(url);
@@ -49,21 +49,28 @@ app.get("/spies/:id", async (req, res) => {
   try {
     const numberId = Number(id);
     const result = await getSpyItem(numberId);
-    return res.status(StatusCodes.OK).json(result);
+
+    if (!result) {
+      return res.status(StatusCodes.NOT_FOUND).json({
+        message: "Spy item not found",
+      });
+    }
+
+    return res.status(StatusCodes.OK).json({ result });
   } catch (error) {
-    return res.status(StatusCodes.NOT_FOUND).json({
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       message:
         error instanceof Error ? error.message : "Failed to find spy item",
     });
   }
 });
 
-app.get("/spyItems", async (req, res) => {
+app.get("/spies", async (req, res) => {
   try {
     const result = await getSpyItems();
-    return res.status(StatusCodes.OK).json({result});
+    return res.status(StatusCodes.OK).json({ result });
   } catch (error) {
-    return res.status(StatusCodes.NOT_FOUND).json({
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       message:
         error instanceof Error ? error.message : "No spy items available",
     });

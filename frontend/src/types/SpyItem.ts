@@ -2,6 +2,7 @@ export interface SpyItem {
   image: string;
   name: string;
   brand: string | null;
-  startedPrice: string;
+  price?: string;
+  startedPrice?: string;
   currency: string;
 }
