@@ -9,6 +9,7 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "contract:emit": "prisma contract emit",
+    "db:migrate": "dotenv -e .env.development.local -- tsx src/bullmq/migrate.ts",
     "docker:dev": "cd .. && docker compose --env-file backend/.env.development up -d --build backend",
     "postinstall": "prisma skills sync || exit 0"
   },
@@ -24,6 +25,7 @@
   },
   "dependencies": {
     "@prisma/orm-postgres": "^8.0.0-rc.25",
+    "bullmq": "^6.7.13",
     "cheerio": "^1.2.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",

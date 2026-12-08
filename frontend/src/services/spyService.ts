@@ -23,6 +23,11 @@ export const getSpyItemPreview = async (
   return response.data.result;
 };
 
+export const createSpy = async (spyItem: SpyItem): Promise<SpyItem | null> => {
+  const response = await api.post<SpyItemResponse>("/spies", spyItem);
+  return response.data.result;
+};
+
 export const getSpyItem = async (id: string): Promise<SpyItem | null> => {
   const response = await api.get<SpyItemResponse>(`/spies/${id}`);
   return response.data.result;

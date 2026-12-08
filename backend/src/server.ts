@@ -16,6 +16,7 @@ app.get("/", (req, res) => {
 import { StatusCodes } from "http-status-codes";
 import { createSpyItem, getSpyItem, getSpyItems } from "./spyService.js";
 import { getSpyExtraction } from "./cheerio.js";
+import { queue } from "./bullmq/queue.js";
 
 app.post("/spies/preview", async (req, res) => {
   try {
@@ -73,6 +74,21 @@ app.get("/spies", async (req, res) => {
     return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       message:
         error instanceof Error ? error.message : "No spy items available",
+    });
+  }
+});
+
+app.post("/test-job", async (req, res) => {
+  const testMyData = req.body;
+  try {
+    await queue.add("testJob", { testData: "first job" });
+    await queue.add("testJob", { testData: "second job" });
+    return res.status(StatusCodes.OK).json({
+      message: "Jobs added successfully",
+    });
+  } catch (error) {
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      message: error instanceof Error ? error.message : "Failed to add job",
     });
   }
 });
