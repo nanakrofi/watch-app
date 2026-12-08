@@ -1,6 +1,11 @@
 import express from "express";
 import cors from "cors";
 
+import { StatusCodes } from "http-status-codes";
+import { createSpyItem, getSpyItem, getSpyItems } from "./spyService.js";
+import { getSpyExtraction } from "./cheerio.js";
+import { queue } from "./bullmq/queue.js";
+
 const app = express();
 app.use(
   cors({
@@ -12,11 +17,6 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.json({ message: "Hello from Express + TypeScript!" });
 });
-
-import { StatusCodes } from "http-status-codes";
-import { createSpyItem, getSpyItem, getSpyItems } from "./spyService.js";
-import { getSpyExtraction } from "./cheerio.js";
-import { queue } from "./bullmq/queue.js";
 
 app.post("/spies/preview", async (req, res) => {
   try {
