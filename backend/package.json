@@ -9,7 +9,7 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "contract:emit": "prisma contract emit",
-    "db:migrate": "dotenv -e .env.development.local -- tsx src/bullmq/migrate.ts",
+    "db:migrate": "dotenv -e .env.development.local -- tsx src/bullmq/migrations/migrate.ts",
     "docker:dev": "cd .. && docker compose --env-file backend/.env.development up -d --build backend",
     "postinstall": "prisma skills sync || exit 0"
   },

@@ -1,4 +1,4 @@
-import { opts, Queue } from "./config.js";
+import { opts, Queue } from "../config/postgres.js";
 
 export interface MyData {
   testData: string;

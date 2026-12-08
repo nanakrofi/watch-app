@@ -4,7 +4,7 @@ import cors from "cors";
 import { StatusCodes } from "http-status-codes";
 import { createSpyItem, getSpyItem, getSpyItems } from "./spyService.js";
 import { getSpyExtraction } from "./cheerio.js";
-import { queue } from "./bullmq/queue.js";
+import { queue } from "./bullmq/queues/testQueue.js";
 
 const app = express();
 app.use(
