@@ -17,6 +17,17 @@ export interface SpyResult {
   newPrice: string;
 }
 
+export interface AlertData {
+  data: string;
+}
+export interface AlertResult {
+  data: string;
+}
 export const queue = new Queue<MyData, MyResult>("my-queue", opts);
 
 export const spyQueue = new Queue<SpyData, SpyResult>("spy-queue", opts);
+
+export const notificationQueue = new Queue<AlertData, AlertResult>(
+  "notification-queue",
+  opts,
+);

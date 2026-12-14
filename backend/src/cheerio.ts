@@ -94,6 +94,22 @@ const mapToWatchItem = (
   };
 };
 
+const getPrice = (productGroup: ExtendedProductGroup | null): string | null => {
+  if (!Array.isArray(productGroup?.hasVariant)) {
+    return null;
+  }
+
+  const variants = productGroup.hasVariant.filter(
+    (variant) => "sku" in variant,
+  );
+
+  const firstVariant = variants.find((variant) => "offers" in variant);
+
+  const offers = firstVariant?.offers;
+  const offer = Array.isArray(offers) ? offers[0] : offers;
+  return offer?.price?.toString() ?? "";
+};
+
 const allowedContext = "https://schema.org";
 
 export const getSpyExtraction = async (url: string) => {
@@ -101,4 +117,10 @@ export const getSpyExtraction = async (url: string) => {
   const spyItem = mapToWatchItem(result);
 
   return spyItem;
+};
+
+export const getPriceExtraction = async (url: string) => {
+  const result = await extractProductGroup(url);
+  const extractedPrice = getPrice(result);
+  return extractedPrice;
 };
