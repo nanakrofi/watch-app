@@ -1,13 +1,22 @@
 import express from "express";
 import cors from "cors";
-
+import { createServer } from "node:http";
 import { StatusCodes } from "http-status-codes";
 import { createSpyItem, getSpyItem, getSpyItems } from "./spyService.js";
 import { getPriceExtraction, getSpyExtraction } from "./cheerio.js";
 import { queue } from "./bullmq/queues/testQueue.js";
 import { createSpyJob } from "./bullmq/jobs/jobs.js";
+import { Server } from "socket.io";
+import { handleNotification } from "./notificationEventsHandlers.js";
 
 const app = express();
+const server = createServer(app);
+export const io = new Server(server, {
+  cors: {
+    origin: "http://localhost:5173",
+  },
+});
+
 app.use(
   cors({
     origin: "http://localhost:5173",
@@ -118,10 +127,6 @@ app.post("/test-job-scheduler/:id", async (req, res) => {
   }
 });
 
-app.listen(3000, () => {
-  console.log("Server running on port 3000");
-});
-
 app.post("/test-price", async (req, res) => {
   const url = req.body.url;
   try {
@@ -132,4 +137,20 @@ app.post("/test-price", async (req, res) => {
       message: error instanceof Error ? error.message : "Failed to add job",
     });
   }
+});
+
+server.listen(3000, () => {
+  console.log("Server running on port 3000");
+});
+
+io.on("connection", (socket) => {
+  console.log("a user connected");
+  socket.on("disconnect", () => {
+    console.log("user disconnected");
+  });
+});
+
+app.post("/test-emit", async (req, res) => {
+  handleNotification("some data");
+  return res.status(StatusCodes.OK).json();
 });

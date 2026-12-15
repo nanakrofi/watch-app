@@ -4,16 +4,31 @@ import { dialog } from "./popover";
 import { getSpyItems } from "@/services/spyService";
 import { useQuery } from "@tanstack/react-query";
 import { SpyCard } from "./spyCard";
+import { Toaster } from "./toaster";
+import { toaster } from "./toaster-instance";
+import { socket } from "@/socket";
+import { useEffect } from "react";
 
 export const SpyDashboard = () => {
   const { data, isLoading, error } = useQuery({
     queryKey: ["spies"],
     queryFn: getSpyItems,
   });
+  useEffect(() => {
+    const onPriceReductionEvent = (data: string) => {
+      console.log(data);
+      toaster.create({ title: "New price update!!" });
+    };
+    socket.on("price-reduction", onPriceReductionEvent);
+    return () => {
+      socket.off("price-reduction", onPriceReductionEvent);
+    };
+  }, []);
 
   console.log(data);
   console.log(isLoading);
   console.log(error);
+
   return (
     <>
       <Box
@@ -41,6 +56,7 @@ export const SpyDashboard = () => {
           ))}
         </Grid>
         <dialog.Viewport />
+        <Toaster />
       </Container>
     </>
   );
