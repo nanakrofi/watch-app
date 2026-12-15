@@ -3,7 +3,7 @@ import cors from "cors";
 
 import { StatusCodes } from "http-status-codes";
 import { createSpyItem, getSpyItem, getSpyItems } from "./spyService.js";
-import { getSpyExtraction } from "./cheerio.js";
+import { getPriceExtraction, getSpyExtraction } from "./cheerio.js";
 import { queue } from "./bullmq/queues/testQueue.js";
 import { createSpyJob } from "./bullmq/jobs/jobs.js";
 
@@ -120,4 +120,16 @@ app.post("/test-job-scheduler/:id", async (req, res) => {
 
 app.listen(3000, () => {
   console.log("Server running on port 3000");
+});
+
+app.post("/test-price", async (req, res) => {
+  const url = req.body.url;
+  try {
+    const result = await getPriceExtraction(url);
+    return res.status(StatusCodes.OK).json({ result });
+  } catch (error) {
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      message: error instanceof Error ? error.message : "Failed to add job",
+    });
+  }
 });
