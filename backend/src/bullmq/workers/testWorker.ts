@@ -6,7 +6,8 @@ import type {
 } from "../queues/testQueue.js";
 import { opts, Worker } from "../config/postgres.js";
 import { getPriceExtraction } from "../../cheerio.js";
-import { UpsertSpyJob } from "../jobs/jobs.js";
+import { AddPriceDropNotificationJob, UpsertSpyJob } from "../jobs/jobs.js";
+import { createPriceLog } from "../../spyService.js";
 
 const worker = new Worker<MyData, MyResult>(
   "my-queue",
@@ -20,21 +21,41 @@ const spyWorker = new Worker<SpyData, SpyResult>(
   "spy-queue",
   async (job) => {
     const { url, spyPrice } = job.data;
+    let priceDrop;
+    let fetchedPrice;
     try {
-      const fetchedPrice = await getPriceExtraction(url);
-      //create history log
-      if (fetchedPrice && Number(fetchedPrice) < Number(spyPrice)) {
-        UpsertSpyJob({ ...job.data, spyPrice: fetchedPrice });
-      }
+      fetchedPrice = await getPriceExtraction(url);
     } catch (error) {
-      throw error;
+      throw new Error("Failed to fetch price", {
+        cause: error,
+      });
     }
 
-    const result = {
-      newPrice: `This a test for the item id + ${job.data.itemId} and price is ${job.data.spyPrice}`,
-    };
-    console.log(result.newPrice);
-    return result;
+    if (fetchedPrice && Number(fetchedPrice) < Number(spyPrice)) {
+      await createPriceLog(job.data.itemId, fetchedPrice);
+      console.log("new price found");
+      priceDrop = fetchedPrice;
+      try {
+        await UpsertSpyJob({ ...job.data, spyPrice: fetchedPrice });
+      } catch (error) {
+        throw new Error("Failed to update the spy schedule", {
+          cause: error,
+        });
+      }
+
+      try {
+        await AddPriceDropNotificationJob({
+          priceDrop: priceDrop,
+          itemId: job.data.itemId,
+        });
+      } catch (error) {
+        throw new Error("Failed to enqueue the price-drop notification", {
+          cause: error,
+        });
+      }
+    }
+
+    return { newPrice: priceDrop ?? null, originalSpyPrice: spyPrice };
   },
   opts,
 );

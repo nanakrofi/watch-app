@@ -2,7 +2,7 @@ import type { SpyItem } from "./cheerio.js";
 import { db } from "./prisma/db.js";
 import { randomUUID } from "node:crypto";
 
-export const createSpyItem = async (spyItem: SpyItem) => {
+export const createSpyItem = (spyItem: SpyItem) => {
   return db.orm.public.SpyItem.create({
     name: spyItem.name,
     sku: spyItem.productGroupId,
@@ -15,10 +15,14 @@ export const createSpyItem = async (spyItem: SpyItem) => {
   });
 };
 
-export const getSpyItem = async (id: number) => {
+export const getSpyItem = (id: number) => {
   return db.orm.public.SpyItem.where({ id }).first();
 };
 
-export const getSpyItems = async () => {
+export const getSpyItems = () => {
   return db.orm.public.SpyItem.all();
+};
+
+export const createPriceLog = (spyItemId: number, price: string) => {
+  return db.orm.public.PriceLog.create({ price: price, spyItemId: spyItemId });
 };

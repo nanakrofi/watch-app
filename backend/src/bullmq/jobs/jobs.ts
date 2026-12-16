@@ -1,6 +1,11 @@
-import { SpyData, spyQueue } from "../queues/testQueue.js";
+import {
+  AlertData,
+  notificationQueue,
+  SpyData,
+  spyQueue,
+} from "../queues/testQueue.js";
 
-export const UpsertSpyJob = async (spyData: SpyData) => {
+export const UpsertSpyJob = (spyData: SpyData) => {
   return spyQueue.upsertJobScheduler(
     spyData.jobSchedulerId,
     { every: 30000 },
@@ -14,4 +19,11 @@ export const UpsertSpyJob = async (spyData: SpyData) => {
       },
     },
   );
+};
+
+export const AddPriceDropNotificationJob = (data: AlertData) => {
+  return notificationQueue.add("price-drop", {
+    itemId: data.itemId,
+    priceDrop: data.priceDrop,
+  });
 };

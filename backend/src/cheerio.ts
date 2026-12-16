@@ -29,6 +29,7 @@ const extractProductGroup = async (
   url: string,
 ): Promise<ExtendedProductGroup | null> => {
   const page = await getPage(url);
+  // collection of all <script type="application/ld+json"> elements on the page.
   const extraction = page('script[type="application/ld+json"]');
 
   let productGroup: ExtendedProductGroup | null = null;

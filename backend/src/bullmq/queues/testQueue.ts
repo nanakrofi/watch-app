@@ -16,11 +16,13 @@ export interface SpyData {
 }
 
 export interface SpyResult {
-  newPrice: string;
+  newPrice: string | null;
+  originalSpyPrice: string;
 }
 
 export interface AlertData {
-  data: string;
+  priceDrop: string;
+  itemId: number;
 }
 export interface AlertResult {
   data: string;
