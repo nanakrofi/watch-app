@@ -37,7 +37,7 @@
                 }
               },
               "jobId": {
-                "nullable": true,
+                "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
@@ -177,7 +177,7 @@
                 }
               },
               "url": {
-                "nullable": true,
+                "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
@@ -276,7 +276,7 @@
                 "jobId": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
-                  "nullable": true
+                  "nullable": false
                 },
                 "price": {
                   "codecId": "pg/numeric@1",
@@ -402,7 +402,7 @@
                 "url": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
-                  "nullable": true
+                  "nullable": false
                 }
               },
               "foreignKeys": [],
@@ -431,7 +431,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "ee3840beba49e015701ea72cc83dc939021779395f5879792ca0ecd61a6a69ca"
+    "storageHash": "2ed5c2c9e3dab95747b0cab7bcd8b95ef4cae6e1ab30585883d5630802afe7b9"
   },
   "execution": {
     "executionHash": "67ded2fed94da71a1f97336b6734e6bffd997a8c65e3fed6ddb6e89f835ee477",

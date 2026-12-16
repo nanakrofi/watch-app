@@ -5,7 +5,7 @@ model SpyItem {
   name         String
   sku          String     @unique
   jobId        String     @unique
-  url          String?
+  url          String
   image        String?
   brand        String?
   currency     String?
@@ -17,7 +17,7 @@ model SpyItem {
 
 model PriceLog {
   id        Int      @id @default(autoincrement())
-  jobId     String?  @unique
+  jobId     String   @unique
   price     Decimal
   spyItemId Int
   spyItem   SpyItem  @relation(fields: [spyItemId], references: [id])

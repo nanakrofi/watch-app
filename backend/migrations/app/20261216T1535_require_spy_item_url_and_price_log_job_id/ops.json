@@ -1,0 +1,120 @@
+[
+  {
+    "id": "alterNullability.setNotNull.PriceLog.jobId",
+    "label": "Set NOT NULL on \"PriceLog\".\"jobId\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "jobId",
+        "table": "PriceLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"jobId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "PriceLog",
+          "jobId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"jobId\" on \"PriceLog\""
+        }
+      },
+      {
+        "description": "ensure no NULL values in \"jobId\"",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"public\".\"PriceLog\" WHERE \"jobId\" IS NULL) AS \"result\"",
+        "params": [],
+        "meta": {
+          "requiredColumn": {
+            "table": "PriceLog",
+            "column": "jobId",
+            "reason": "nullValues"
+          }
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "set NOT NULL on \"jobId\"",
+        "sql": "ALTER TABLE \"public\".\"PriceLog\" ALTER COLUMN \"jobId\" SET NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"jobId\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "PriceLog",
+          "jobId",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alterNullability.setNotNull.SpyItem.url",
+    "label": "Set NOT NULL on \"SpyItem\".\"url\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "url",
+        "table": "SpyItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"url\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "SpyItem",
+          "url"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"url\" on \"SpyItem\""
+        }
+      },
+      {
+        "description": "ensure no NULL values in \"url\"",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"public\".\"SpyItem\" WHERE \"url\" IS NULL) AS \"result\"",
+        "params": [],
+        "meta": {
+          "requiredColumn": {
+            "table": "SpyItem",
+            "column": "url",
+            "reason": "nullValues"
+          }
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "set NOT NULL on \"url\"",
+        "sql": "ALTER TABLE \"public\".\"SpyItem\" ALTER COLUMN \"url\" SET NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"url\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "SpyItem",
+          "url",
+          "NO"
+        ]
+      }
+    ]
+  }
+]

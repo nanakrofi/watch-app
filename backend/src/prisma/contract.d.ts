@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'ee3840beba49e015701ea72cc83dc939021779395f5879792ca0ecd61a6a69ca'>;
+  StorageHashBase<'2ed5c2c9e3dab95747b0cab7bcd8b95ef4cae6e1ab30585883d5630802afe7b9'>;
 export type ExecutionHash =
   ExecutionHashBase<'67ded2fed94da71a1f97336b6734e6bffd997a8c65e3fed6ddb6e89f835ee477'>;
 export type ProfileHash =
@@ -378,7 +378,7 @@ type ContractBase = Omit<
                 readonly jobId: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
+                  readonly nullable: false;
                   readonly many: false;
                 };
                 readonly price: {
@@ -491,7 +491,7 @@ type ContractBase = Omit<
                 readonly url: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
+                  readonly nullable: false;
                   readonly many: false;
                 };
               };
@@ -536,7 +536,7 @@ type ContractBase = Omit<
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
               readonly jobId: {
-                readonly nullable: true;
+                readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly price: {
@@ -625,7 +625,7 @@ type ContractBase = Omit<
                 };
               };
               readonly url: {
-                readonly nullable: true;
+                readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
             };
