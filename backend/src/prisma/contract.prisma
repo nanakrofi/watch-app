@@ -17,8 +17,9 @@ model SpyItem {
 
 model PriceLog {
   id        Int      @id @default(autoincrement())
+  jobId     String?  @unique
   price     Decimal
   spyItemId Int
   spyItem   SpyItem  @relation(fields: [spyItemId], references: [id])
-  updatedAt DateTime @default(now()) @onCreate(now())
+  createdAt DateTime @default(now()) @onCreate(now())
 }

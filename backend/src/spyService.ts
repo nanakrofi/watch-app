@@ -23,6 +23,13 @@ export const getSpyItems = () => {
   return db.orm.public.SpyItem.all();
 };
 
-export const createPriceLog = (spyItemId: number, price: string) => {
-  return db.orm.public.PriceLog.create({ price: price, spyItemId: spyItemId });
+export const createPriceLog = (
+  spyItemId: number,
+  price: string,
+  jobId: string,
+) => {
+  return db.orm.public.PriceLog.createAll(
+    [{ jobId, price, spyItemId }],
+    { onConflict: "skip", conflictOn: ["jobId"] },
+  );
 };

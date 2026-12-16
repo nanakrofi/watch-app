@@ -19,10 +19,27 @@
         "models": {
           "PriceLog": {
             "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "jobId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -38,16 +55,6 @@
                 "type": {
                   "codecId": "pg/int4@1",
                   "kind": "scalar"
-                }
-              },
-              "updatedAt": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/timestamptz-date@1",
-                  "kind": "scalar",
-                  "typeParams": {
-                    "precision": 3
-                  }
                 }
               }
             },
@@ -71,17 +78,20 @@
             },
             "storage": {
               "fields": {
+                "createdAt": {
+                  "column": "createdAt"
+                },
                 "id": {
                   "column": "id"
+                },
+                "jobId": {
+                  "column": "jobId"
                 },
                 "price": {
                   "column": "price"
                 },
                 "spyItemId": {
                   "column": "spyItemId"
-                },
-                "updatedAt": {
-                  "column": "updatedAt"
                 }
               },
               "namespaceId": "public",
@@ -242,26 +252,7 @@
           "table": {
             "PriceLog": {
               "columns": {
-                "id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "default": {
-                    "expression": "autoincrement()",
-                    "kind": "function"
-                  },
-                  "nullable": false
-                },
-                "price": {
-                  "codecId": "pg/numeric@1",
-                  "dataType": "pg/numeric",
-                  "nullable": false
-                },
-                "spyItemId": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "nullable": false
-                },
-                "updatedAt": {
+                "createdAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
                   "default": {
@@ -272,6 +263,30 @@
                   "typeParams": {
                     "precision": 3
                   }
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "jobId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "price": {
+                  "codecId": "pg/numeric@1",
+                  "dataType": "pg/numeric",
+                  "nullable": false
+                },
+                "spyItemId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
                 }
               },
               "foreignKeys": [
@@ -310,7 +325,13 @@
                   "id"
                 ]
               },
-              "uniques": []
+              "uniques": [
+                {
+                  "columns": [
+                    "jobId"
+                  ]
+                }
+              ]
             },
             "SpyItem": {
               "columns": {
@@ -410,10 +431,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "061425b6ed612c6f454382f6a6425518e726aa40ab53de555c606c1946cd4bc8"
+    "storageHash": "ee3840beba49e015701ea72cc83dc939021779395f5879792ca0ecd61a6a69ca"
   },
   "execution": {
-    "executionHash": "ccc3a7255f3c28f564c8b1d064cf244a78439b5842f37c3de0d36c176bbf2a61",
+    "executionHash": "67ded2fed94da71a1f97336b6734e6bffd997a8c65e3fed6ddb6e89f835ee477",
     "mutations": {
       "defaults": [
         {
@@ -426,7 +447,7 @@
           },
           "ref": {
             "entry": "PriceLog",
-            "field": "updatedAt",
+            "field": "createdAt",
             "namespace": "public"
           }
         },

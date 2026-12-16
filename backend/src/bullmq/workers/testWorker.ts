@@ -32,7 +32,10 @@ const spyWorker = new Worker<SpyData, SpyResult>(
     }
 
     if (fetchedPrice && Number(fetchedPrice) < Number(spyPrice)) {
-      await createPriceLog(job.data.itemId, fetchedPrice);
+      if (!job.id) {
+        throw new Error("Cannot create a price log without a BullMQ job ID");
+      }
+      await createPriceLog(job.data.itemId, fetchedPrice, job.id);
       console.log("new price found");
       priceDrop = fetchedPrice;
       try {
