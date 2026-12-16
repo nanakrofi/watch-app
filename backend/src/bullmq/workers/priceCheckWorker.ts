@@ -1,24 +1,14 @@
 import type {
-  MyData,
-  MyResult,
-  SpyData,
-  SpyResult,
-} from "../queues/appQueues.js";
+  PriceCheckJobData,
+  PriceCheckJobResult,
+} from "../queues/priceCheckQueue.js";
 import { opts, Worker } from "../config/postgres.js";
 import { getPriceExtraction } from "../../cheerio.js";
 import { AddPriceDropNotificationJob, UpsertSpyJob } from "../jobs/jobs.js";
 import { createPriceLog } from "../../spyService.js";
 
-const worker = new Worker<MyData, MyResult>(
-  "my-queue",
-  async (job) => ({
-    testResult: `This a test for the string  + ${job.data.testData}`,
-  }),
-  opts,
-);
-
-const spyWorker = new Worker<SpyData, SpyResult>(
-  "spy-queue",
+const priceCheckWorker = new Worker<PriceCheckJobData, PriceCheckJobResult>(
+  "price-check-queue",
   async (job) => {
     const { url, spyPrice } = job.data;
     let priceDrop;

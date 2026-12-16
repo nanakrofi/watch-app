@@ -1,12 +1,14 @@
 import {
-  AlertData,
-  notificationQueue,
-  SpyData,
-  spyQueue,
-} from "../queues/appQueues.js";
+  PriceCheckJobData,
+  priceCheckQueue,
+} from "../queues/priceCheckQueue.js";
+import {
+  priceDropNotificationQueue,
+  PriceDropNotificationJobData,
+} from "../queues/priceDropNotificationQueue.js";
 
-export const UpsertSpyJob = (spyData: SpyData) => {
-  return spyQueue.upsertJobScheduler(
+export const UpsertSpyJob = (spyData: PriceCheckJobData) => {
+  return priceCheckQueue.upsertJobScheduler(
     spyData.jobSchedulerId,
     { every: 30000 },
     {
@@ -21,8 +23,10 @@ export const UpsertSpyJob = (spyData: SpyData) => {
   );
 };
 
-export const AddPriceDropNotificationJob = (data: AlertData) => {
-  return notificationQueue.add("price-drop", {
+export const AddPriceDropNotificationJob = (
+  data: PriceDropNotificationJobData,
+) => {
+  return priceDropNotificationQueue.add("price-drop", {
     itemId: data.itemId,
     priceDrop: data.priceDrop,
   });

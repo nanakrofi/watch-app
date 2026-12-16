@@ -1,5 +1,5 @@
 import { io } from "./server";
 
-export const handleNotification = (notificationData: any) => {
+export const emitPriceDropNotification = (notificationData: any) => {
   io.emit("price-reduction", notificationData);
 };

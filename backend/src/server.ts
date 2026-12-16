@@ -5,10 +5,10 @@ import { StatusCodes } from "http-status-codes";
 import { createSpyItem, getSpyItem, getSpyItems } from "./spyService.js";
 import { getPriceExtraction, getSpyExtraction } from "./cheerio.js";
 import type { SpyItem } from "./cheerio.js";
-import { queue } from "./bullmq/queues/appQueues.js";
+import { testQueue } from "./bullmq/queues/testQueue.js";
 import { UpsertSpyJob } from "./bullmq/jobs/jobs.js";
 import { Server } from "socket.io";
-import { handleNotification } from "./notificationEventsHandlers.js";
+import { emitPriceDropNotification } from "./priceDropNotifications.js";
 
 const app = express();
 const server = createServer(app);
@@ -98,8 +98,8 @@ app.get("/spies", async (req, res) => {
 app.post("/test-job", async (req, res) => {
   const testMyData = req.body;
   try {
-    await queue.add("testJob", { testData: "first job" });
-    await queue.add("testJob", { testData: "second job" });
+    await testQueue.add("testJob", { testData: "first job" });
+    await testQueue.add("testJob", { testData: "second job" });
     return res.status(StatusCodes.OK).json({
       message: "Jobs added successfully",
     });
@@ -154,6 +154,6 @@ io.on("connection", (socket) => {
 });
 
 app.post("/test-emit", async (req, res) => {
-  handleNotification("some data");
+  emitPriceDropNotification("some data");
   return res.status(StatusCodes.OK).json();
 });
