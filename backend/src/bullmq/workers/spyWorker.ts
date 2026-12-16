@@ -3,7 +3,7 @@ import type {
   MyResult,
   SpyData,
   SpyResult,
-} from "../queues/testQueue.js";
+} from "../queues/appQueues.js";
 import { opts, Worker } from "../config/postgres.js";
 import { getPriceExtraction } from "../../cheerio.js";
 import { AddPriceDropNotificationJob, UpsertSpyJob } from "../jobs/jobs.js";

@@ -5,7 +5,7 @@ import { StatusCodes } from "http-status-codes";
 import { createSpyItem, getSpyItem, getSpyItems } from "./spyService.js";
 import { getPriceExtraction, getSpyExtraction } from "./cheerio.js";
 import type { SpyItem } from "./cheerio.js";
-import { queue } from "./bullmq/queues/testQueue.js";
+import { queue } from "./bullmq/queues/appQueues.js";
 import { UpsertSpyJob } from "./bullmq/jobs/jobs.js";
 import { Server } from "socket.io";
 import { handleNotification } from "./notificationEventsHandlers.js";

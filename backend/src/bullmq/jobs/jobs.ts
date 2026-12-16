@@ -3,7 +3,7 @@ import {
   notificationQueue,
   SpyData,
   spyQueue,
-} from "../queues/testQueue.js";
+} from "../queues/appQueues.js";
 
 export const UpsertSpyJob = (spyData: SpyData) => {
   return spyQueue.upsertJobScheduler(
