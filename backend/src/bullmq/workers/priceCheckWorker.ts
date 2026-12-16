@@ -40,6 +40,7 @@ const priceCheckWorker = new Worker<PriceCheckJobData, PriceCheckJobResult>(
         await AddPriceDropNotificationJob({
           priceDrop: priceDrop,
           itemId: job.data.itemId,
+          //add user id
         });
       } catch (error) {
         throw new Error("Failed to enqueue the price-drop notification", {
