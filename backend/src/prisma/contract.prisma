@@ -4,6 +4,8 @@ model SpyItem {
   id           Int        @id @default(autoincrement())
   name         String
   sku          String     @unique
+  jobId        String     @unique
+  url          String?
   image        String?
   brand        String?
   currency     String?
@@ -18,6 +20,5 @@ model PriceLog {
   price     Decimal
   spyItemId Int
   spyItem   SpyItem  @relation(fields: [spyItemId], references: [id])
-  createdAt DateTime @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+  updatedAt DateTime @default(now()) @onCreate(now())
 }

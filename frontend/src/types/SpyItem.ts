@@ -5,4 +5,5 @@ export interface SpyItem {
   price?: string;
   startedPrice?: string;
   currency: string;
+  url: string;
 }

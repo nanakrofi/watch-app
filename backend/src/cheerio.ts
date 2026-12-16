@@ -12,6 +12,7 @@ export interface SpyItem {
   productGroupId: string;
   price: string;
   currency: string;
+  url: string;
 }
 
 const getPage = async (url: string) => {
@@ -52,6 +53,7 @@ const extractProductGroup = async (
 
 const mapToWatchItem = (
   productGroup: ExtendedProductGroup | null,
+  url: string,
 ): SpyItem | null => {
   if (!Array.isArray(productGroup?.hasVariant)) {
     return null;
@@ -91,6 +93,7 @@ const mapToWatchItem = (
       typeof offer.priceCurrency === "string"
         ? offer.priceCurrency
         : "",
+    url,
   };
 };
 
@@ -114,7 +117,7 @@ const allowedContext = "https://schema.org";
 
 export const getSpyExtraction = async (url: string) => {
   const result = await extractProductGroup(url);
-  const spyItem = mapToWatchItem(result);
+  const spyItem = mapToWatchItem(result, url);
 
   return spyItem;
 };

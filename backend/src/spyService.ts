@@ -1,5 +1,6 @@
 import type { SpyItem } from "./cheerio.js";
 import { db } from "./prisma/db.js";
+import { randomUUID } from "node:crypto";
 
 export const createSpyItem = async (spyItem: SpyItem) => {
   return db.orm.public.SpyItem.create({
@@ -9,6 +10,8 @@ export const createSpyItem = async (spyItem: SpyItem) => {
     brand: spyItem.brand,
     currency: spyItem.currency,
     startedPrice: spyItem.price,
+    url: spyItem.url,
+    jobId: randomUUID(),
   });
 };
 

@@ -1,8 +1,8 @@
 import { SpyData, spyQueue } from "../queues/testQueue.js";
 
-export const createSpyJob = async (spyData: SpyData) => {
+export const UpsertSpyJob = async (spyData: SpyData) => {
   return spyQueue.upsertJobScheduler(
-    `spy-item-${spyData.itemId}`,
+    spyData.jobSchedulerId,
     { every: 30000 },
     {
       name: "spy-on-item",

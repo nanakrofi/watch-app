@@ -4,8 +4,9 @@ import { createServer } from "node:http";
 import { StatusCodes } from "http-status-codes";
 import { createSpyItem, getSpyItem, getSpyItems } from "./spyService.js";
 import { getPriceExtraction, getSpyExtraction } from "./cheerio.js";
+import type { SpyItem } from "./cheerio.js";
 import { queue } from "./bullmq/queues/testQueue.js";
-import { createSpyJob } from "./bullmq/jobs/jobs.js";
+import { UpsertSpyJob } from "./bullmq/jobs/jobs.js";
 import { Server } from "socket.io";
 import { handleNotification } from "./notificationEventsHandlers.js";
 
@@ -43,9 +44,15 @@ app.post("/spies/preview", async (req, res) => {
 });
 
 app.post("/spies", async (req, res) => {
-  const spyItem = req.body;
+  const spyItem: SpyItem & { url: string } = req.body;
   try {
     const result = await createSpyItem(spyItem);
+    await UpsertSpyJob({
+      itemId: result?.id,
+      spyPrice: result.startedPrice,
+      jobSchedulerId: result.jobId,
+      url: spyItem.url,
+    });
     return res.status(StatusCodes.OK).json({ result });
   } catch (error) {
     return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
@@ -113,10 +120,6 @@ app.post("/test-job-scheduler/:id", async (req, res) => {
         message: "Spy item not found",
       });
     }
-    await createSpyJob({
-      itemId: spyItem?.id,
-      spyPrice: spyItem.startedPrice,
-    });
     return res.status(StatusCodes.OK).json({
       message: "Created spy job",
     });

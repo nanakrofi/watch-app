@@ -1,0 +1,265 @@
+[
+  {
+    "id": "schema.public",
+    "label": "Create schema \"public\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "Create schema \"public\"",
+        "sql": "CREATE SCHEMA IF NOT EXISTS \"public\"",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.PriceLog",
+    "label": "Create table \"PriceLog\"",
+    "summary": "Creates table \"PriceLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "PriceLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"PriceLog\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"PriceLog\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"PriceLog\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"PriceLog\"",
+        "sql": "CREATE TABLE \"public\".\"PriceLog\" (\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"price\" numeric NOT NULL,\n  \"spyItemId\" int4 NOT NULL,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"PriceLog\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"PriceLog\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"PriceLog\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.SpyItem",
+    "label": "Create table \"SpyItem\"",
+    "summary": "Creates table \"SpyItem\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "SpyItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"SpyItem\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"SpyItem\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"SpyItem\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"SpyItem\"",
+        "sql": "CREATE TABLE \"public\".\"SpyItem\" (\n  \"brand\" text,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"currency\" text,\n  \"id\" SERIAL NOT NULL,\n  \"image\" text,\n  \"name\" text NOT NULL,\n  \"sku\" text NOT NULL,\n  \"startedPrice\" numeric NOT NULL,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"SpyItem\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"SpyItem\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"SpyItem\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique.SpyItem.SpyItem_sku_key",
+    "label": "Add unique constraint on \"SpyItem\" (sku)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "SpyItem_sku_key",
+        "table": "SpyItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"SpyItem_sku_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "SpyItem_sku_key",
+          "public",
+          "\"public\".\"SpyItem\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"SpyItem_sku_key\" on \"SpyItem\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"SpyItem_sku_key\"",
+        "sql": "ALTER TABLE \"public\".\"SpyItem\" ADD CONSTRAINT \"SpyItem_sku_key\" UNIQUE (\"sku\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"SpyItem_sku_key\" exists on (sku)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "SpyItem_sku_key",
+          "public",
+          "\"public\".\"SpyItem\"",
+          "u",
+          "[\"sku\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.PriceLog.PriceLog_spyItemId_idx_8447b6fc",
+    "label": "Create index \"PriceLog_spyItemId_idx_8447b6fc\" on \"PriceLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "PriceLog_spyItemId_idx_8447b6fc",
+        "table": "PriceLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"PriceLog_spyItemId_idx_8447b6fc\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"PriceLog_spyItemId_idx_8447b6fc\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"PriceLog_spyItemId_idx_8447b6fc\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"PriceLog_spyItemId_idx_8447b6fc\"",
+        "sql": "CREATE INDEX \"PriceLog_spyItemId_idx_8447b6fc\" ON \"public\".\"PriceLog\" (\"spyItemId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"PriceLog_spyItemId_idx_8447b6fc\" exists on \"PriceLog\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"PriceLog_spyItemId_idx_8447b6fc\"",
+          "i",
+          "I",
+          "\"public\".\"PriceLog\"",
+          "btree",
+          "[\"spyItemId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.PriceLog.PriceLog_spyItemId_fkey",
+    "label": "Add foreign key \"PriceLog_spyItemId_fkey\" on \"PriceLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "PriceLog_spyItemId_fkey",
+        "table": "PriceLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"PriceLog_spyItemId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "PriceLog_spyItemId_fkey",
+          "public",
+          "\"public\".\"PriceLog\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"PriceLog_spyItemId_fkey\" on \"PriceLog\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"PriceLog_spyItemId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"PriceLog\"\nADD CONSTRAINT \"PriceLog_spyItemId_fkey\"\nFOREIGN KEY (\"spyItemId\")\nREFERENCES \"public\".\"SpyItem\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"PriceLog_spyItemId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "PriceLog_spyItemId_fkey",
+          "public",
+          "\"public\".\"PriceLog\"",
+          "f",
+          "[\"spyItemId\"]",
+          "\"public\".\"SpyItem\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]

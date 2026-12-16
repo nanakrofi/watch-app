@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'d85eab5964303f7b769a4bc75c40c481f817efb2f0146df1fbd452a89ba4f511'>;
+  StorageHashBase<'061425b6ed612c6f454382f6a6425518e726aa40ab53de555c606c1946cd4bc8'>;
 export type ExecutionHash =
-  ExecutionHashBase<'d5604847c9919db3d5b9c35e2feabef3b546ffee5bef3f833152df33bf7d7787'>;
+  ExecutionHashBase<'ccc3a7255f3c28f564c8b1d064cf244a78439b5842f37c3de0d36c176bbf2a61'>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -305,7 +305,6 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 
 export namespace Models {
   export type public_PriceLog = {
-    createdAt: FieldOutputTypes['public']['PriceLog']['createdAt'];
     id: FieldOutputTypes['public']['PriceLog']['id'];
     price: FieldOutputTypes['public']['PriceLog']['price'];
     spyItemId: FieldOutputTypes['public']['PriceLog']['spyItemId'];
@@ -319,10 +318,12 @@ export namespace Models {
     currency: FieldOutputTypes['public']['SpyItem']['currency'];
     id: FieldOutputTypes['public']['SpyItem']['id'];
     image: FieldOutputTypes['public']['SpyItem']['image'];
+    jobId: FieldOutputTypes['public']['SpyItem']['jobId'];
     name: FieldOutputTypes['public']['SpyItem']['name'];
     sku: FieldOutputTypes['public']['SpyItem']['sku'];
     startedPrice: FieldOutputTypes['public']['SpyItem']['startedPrice'];
     updatedAt: FieldOutputTypes['public']['SpyItem']['updatedAt'];
+    url: FieldOutputTypes['public']['SpyItem']['url'];
     priceLogs: public_PriceLog[];
     readonly [RelationKeys]?: 'priceLogs';
   };
@@ -355,14 +356,6 @@ type ContractBase = Omit<
           readonly table: {
             readonly PriceLog: {
               columns: {
-                readonly createdAt: {
-                  readonly dataType: 'pg/timestamptz';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly nullable: false;
-                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
-                  readonly typeParams: { readonly precision: 3 };
-                  readonly many: false;
-                };
                 readonly id: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
@@ -389,6 +382,7 @@ type ContractBase = Omit<
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
@@ -456,6 +450,12 @@ type ContractBase = Omit<
                   readonly nullable: true;
                   readonly many: false;
                 };
+                readonly jobId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
                 readonly name: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
@@ -481,9 +481,18 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
+                readonly url: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
               };
               primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [{ readonly columns: readonly ['sku'] }];
+              uniques: readonly [
+                { readonly columns: readonly ['sku'] },
+                { readonly columns: readonly ['jobId'] },
+              ];
               indexes: readonly [];
               foreignKeys: readonly [];
             };
@@ -507,14 +516,6 @@ type ContractBase = Omit<
         readonly models: {
           readonly PriceLog: {
             readonly fields: {
-              readonly createdAt: {
-                readonly nullable: false;
-                readonly type: {
-                  readonly kind: 'scalar';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly typeParams: { readonly precision: 3 };
-                };
-              };
               readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
@@ -554,7 +555,6 @@ type ContractBase = Omit<
               readonly table: 'PriceLog';
               readonly namespaceId: 'public';
               readonly fields: {
-                readonly createdAt: { readonly column: 'createdAt' };
                 readonly id: { readonly column: 'id' };
                 readonly price: { readonly column: 'price' };
                 readonly spyItemId: { readonly column: 'spyItemId' };
@@ -588,6 +588,10 @@ type ContractBase = Omit<
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly jobId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly name: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -607,6 +611,10 @@ type ContractBase = Omit<
                   readonly codecId: 'pg/timestamptz-date@1';
                   readonly typeParams: { readonly precision: 3 };
                 };
+              };
+              readonly url: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
             };
             readonly relations: {
@@ -631,10 +639,12 @@ type ContractBase = Omit<
                 readonly currency: { readonly column: 'currency' };
                 readonly id: { readonly column: 'id' };
                 readonly image: { readonly column: 'image' };
+                readonly jobId: { readonly column: 'jobId' };
                 readonly name: { readonly column: 'name' };
                 readonly sku: { readonly column: 'sku' };
                 readonly startedPrice: { readonly column: 'startedPrice' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
+                readonly url: { readonly column: 'url' };
               };
             };
           };
@@ -680,23 +690,6 @@ type ContractBase = Omit<
       readonly defaults: readonly [
         {
           readonly onCreate: {
-            readonly id: 'timestampNow';
-            readonly kind: 'generator';
-            readonly params: { readonly precision: 3 };
-          };
-          readonly ref: {
-            readonly entry: 'PriceLog';
-            readonly field: 'createdAt';
-            readonly namespace: 'public';
-          };
-        },
-        {
-          readonly onCreate: {
-            readonly id: 'timestampNow';
-            readonly kind: 'generator';
-            readonly params: { readonly precision: 3 };
-          };
-          readonly onUpdate: {
             readonly id: 'timestampNow';
             readonly kind: 'generator';
             readonly params: { readonly precision: 3 };

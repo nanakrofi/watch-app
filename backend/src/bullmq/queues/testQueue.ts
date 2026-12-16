@@ -11,6 +11,8 @@ export interface MyResult {
 export interface SpyData {
   spyPrice: string;
   itemId: number;
+  jobSchedulerId: string;
+  url: string;
 }
 
 export interface SpyResult {
