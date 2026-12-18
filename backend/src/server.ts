@@ -5,10 +5,8 @@ import { StatusCodes } from "http-status-codes";
 import { createSpyItem, getSpyItem, getSpyItems } from "./spyService.js";
 import { getPriceExtraction, getSpyExtraction } from "./cheerio.js";
 import type { SpyItem } from "./cheerio.js";
-import { testQueue } from "./bullmq/queues/testQueue.js";
 import { UpsertSpyJob } from "./bullmq/jobs/jobs.js";
 import { Server } from "socket.io";
-import { emitPriceDropNotification } from "./priceDropNotifications.js";
 
 const app = express();
 const server = createServer(app);
@@ -92,21 +90,6 @@ app.get("/spies", async (req, res) => {
     return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       message:
         error instanceof Error ? error.message : "No spy items available",
-    });
-  }
-});
-
-app.post("/test-job", async (req, res) => {
-  const testMyData = req.body;
-  try {
-    await testQueue.add("testJob", { testData: "first job" });
-    await testQueue.add("testJob", { testData: "second job" });
-    return res.status(StatusCodes.OK).json({
-      message: "Jobs added successfully",
-    });
-  } catch (error) {
-    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
-      message: error instanceof Error ? error.message : "Failed to add job",
     });
   }
 });
