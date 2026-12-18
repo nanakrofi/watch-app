@@ -13,7 +13,5 @@ export const emitPriceDropNotification = (
   userId: string,
   data: PriceDropNotificationDTO,
 ) => {
-  io.to(userId).emit("price-drop", {
-    data,
-  });
+  io.to(userId).emit("price-drop", data);
 };
