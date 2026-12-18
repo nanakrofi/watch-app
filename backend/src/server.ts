@@ -139,8 +139,3 @@ io.on("connection", (socket) => {
     console.log("user disconnected");
   });
 });
-
-app.post("/test-emit", async (req, res) => {
-  //emitPriceDropNotification("some data");
-  return res.status(StatusCodes.OK).json();
-});
