@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'2ed5c2c9e3dab95747b0cab7bcd8b95ef4cae6e1ab30585883d5630802afe7b9'>;
+  StorageHashBase<'bde80adf5b37360a712187a3acfb554fe8d96e5a74356ad24124f4961ed19556'>;
 export type ExecutionHash =
   ExecutionHashBase<'67ded2fed94da71a1f97336b6734e6bffd997a8c65e3fed6ddb6e89f835ee477'>;
 export type ProfileHash =
@@ -325,6 +325,7 @@ export namespace Models {
     startedPrice: FieldOutputTypes['public']['SpyItem']['startedPrice'];
     updatedAt: FieldOutputTypes['public']['SpyItem']['updatedAt'];
     url: FieldOutputTypes['public']['SpyItem']['url'];
+    userId: FieldOutputTypes['public']['SpyItem']['userId'];
     priceLogs: public_PriceLog[];
     readonly [RelationKeys]?: 'priceLogs';
   };
@@ -494,6 +495,12 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly userId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
               };
               primaryKey: { readonly columns: readonly ['id'] };
               uniques: readonly [
@@ -628,6 +635,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
             };
             readonly relations: {
               readonly priceLogs: {
@@ -657,6 +668,7 @@ type ContractBase = Omit<
                 readonly startedPrice: { readonly column: 'startedPrice' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
                 readonly url: { readonly column: 'url' };
+                readonly userId: { readonly column: 'userId' };
               };
             };
           };

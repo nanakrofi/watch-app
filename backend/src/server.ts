@@ -17,6 +17,7 @@ export const io = new Server(server, {
     origin: "http://localhost:5173",
   },
 });
+export const LOCAL_USER_ID = "1";
 
 app.use(
   cors({
@@ -46,7 +47,7 @@ app.post("/spies/preview", async (req, res) => {
 app.post("/spies", async (req, res) => {
   const spyItem: SpyItem & { url: string } = req.body;
   try {
-    const result = await createSpyItem(spyItem);
+    const result = await createSpyItem(spyItem, LOCAL_USER_ID);
     await UpsertSpyJob({
       itemId: result?.id,
       spyPrice: result.startedPrice,
@@ -148,12 +149,15 @@ server.listen(3000, () => {
 
 io.on("connection", (socket) => {
   console.log("a user connected");
+  const userId = "2";
+  socket.join(userId);
+
   socket.on("disconnect", () => {
     console.log("user disconnected");
   });
 });
 
 app.post("/test-emit", async (req, res) => {
-  emitPriceDropNotification("some data");
+  //emitPriceDropNotification("some data");
   return res.status(StatusCodes.OK).json();
 });

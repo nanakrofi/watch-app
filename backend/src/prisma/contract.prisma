@@ -13,6 +13,7 @@ model SpyItem {
   priceLogs    PriceLog[]?
   createdAt    DateTime   @default(now()) @onCreate(now())
   updatedAt    temporal.UpdatedAt
+  userId       String
 }
 
 model PriceLog {

@@ -6,6 +6,7 @@ import { opts, Worker } from "../config/postgres.js";
 import { getPriceExtraction } from "../../cheerio.js";
 import { AddPriceDropNotificationJob, UpsertSpyJob } from "../jobs/jobs.js";
 import { createPriceLog } from "../../spyService.js";
+import { LOCAL_USER_ID } from "../../server.js";
 
 const priceCheckWorker = new Worker<PriceCheckJobData, PriceCheckJobResult>(
   "price-check-queue",
@@ -40,7 +41,7 @@ const priceCheckWorker = new Worker<PriceCheckJobData, PriceCheckJobResult>(
         await AddPriceDropNotificationJob({
           priceDrop: priceDrop,
           itemId: job.data.itemId,
-          //add user id
+          userId: LOCAL_USER_ID,
         });
       } catch (error) {
         throw new Error("Failed to enqueue the price-drop notification", {

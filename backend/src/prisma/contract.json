@@ -182,6 +182,13 @@
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
               }
             },
             "relations": {
@@ -235,6 +242,9 @@
                 },
                 "url": {
                   "column": "url"
+                },
+                "userId": {
+                  "column": "userId"
                 }
               },
               "namespaceId": "public",
@@ -403,6 +413,11 @@
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
+                },
+                "userId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
                 }
               },
               "foreignKeys": [],
@@ -431,7 +446,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "2ed5c2c9e3dab95747b0cab7bcd8b95ef4cae6e1ab30585883d5630802afe7b9"
+    "storageHash": "bde80adf5b37360a712187a3acfb554fe8d96e5a74356ad24124f4961ed19556"
   },
   "execution": {
     "executionHash": "67ded2fed94da71a1f97336b6734e6bffd997a8c65e3fed6ddb6e89f835ee477",
