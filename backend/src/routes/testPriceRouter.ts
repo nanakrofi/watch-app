@@ -15,4 +15,3 @@ testPriceRouter.post("/", async (req, res) => {
     });
   }
 });
-

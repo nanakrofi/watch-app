@@ -73,4 +73,3 @@ spiesRouter.get("/", async (_req, res) => {
     });
   }
 });
-
