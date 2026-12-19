@@ -8,7 +8,7 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
-    "test": "vitest",
+    "test": "vitest run",
     "contract:emit": "prisma contract emit",
     "db:migrate": "dotenv -e .env.development.local -- tsx src/bullmq/migrations/migrate.ts",
     "docker:dev": "cd .. && docker compose --env-file backend/.env.development up -d --build backend",

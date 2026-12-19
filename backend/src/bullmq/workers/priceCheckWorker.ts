@@ -6,7 +6,7 @@ import { opts, Worker } from "../config/postgres.js";
 import { getPriceExtraction } from "../../cheerio.js";
 import { AddPriceDropNotificationJob, UpsertSpyJob } from "../jobs/jobs.js";
 import { createPriceLog } from "../../spyService.js";
-import { LOCAL_USER_ID } from "../../server.js";
+import { LOCAL_USER_ID } from "../../constants.js";
 
 const priceCheckWorker = new Worker<PriceCheckJobData, PriceCheckJobResult>(
   "price-check-queue",

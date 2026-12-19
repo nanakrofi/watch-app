@@ -1,20 +1,18 @@
 import express from "express";
 import cors from "cors";
 import { createServer } from "node:http";
-import { StatusCodes } from "http-status-codes";
-import { createSpyItem, getSpyItem, getSpyItems } from "./spyService.js";
-import { getPriceExtraction, getSpyExtraction } from "./cheerio.js";
-import type { SpyItem } from "./cheerio.js";
-import {
-  AddPriceDropNotificationJob,
-  UpsertSpyJob,
-} from "./bullmq/jobs/jobs.js";
 import { initializeIo } from "./io.js";
+import { LOCAL_USER_ID } from "./constants.js";
+import rootRouter from "./routes/rootRouter.js";
+import spiesRouter from "./routes/spiesRouter.js";
+import testJobSchedulerRouter from "./routes/testJobSchedulerRouter.js";
+import testPriceDropNotificationRouter from "./routes/testPriceDropNotificationRouter.js";
+import testPriceRouter from "./routes/testPriceRouter.js";
 
 const app = express();
 const server = createServer(app);
 export const io = initializeIo(server);
-export const LOCAL_USER_ID = "1";
+export { LOCAL_USER_ID };
 
 app.use(
   cors({
@@ -23,130 +21,11 @@ app.use(
 );
 app.use(express.json());
 
-app.get("/", (req, res) => {
-  res.json({ message: "Hello from Express + TypeScript!" });
-});
-
-app.post("/spies/preview", async (req, res) => {
-  try {
-    const { url } = req.body;
-    console.log(url);
-    const result = await getSpyExtraction(url);
-
-    return res.status(StatusCodes.OK).json({ result });
-  } catch (error) {
-    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
-      message: error instanceof Error ? error.message : "Something went wrong",
-    });
-  }
-});
-
-app.post("/spies", async (req, res) => {
-  const spyItem: SpyItem & { url: string } = req.body;
-  try {
-    const result = await createSpyItem(spyItem, LOCAL_USER_ID);
-    await UpsertSpyJob({
-      itemId: result?.id,
-      spyPrice: result.startedPrice,
-      jobSchedulerId: result.jobId,
-      url: spyItem.url,
-    });
-    return res.status(StatusCodes.OK).json({ result });
-  } catch (error) {
-    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
-      message:
-        error instanceof Error ? error.message : "Failed to create spy item",
-    });
-  }
-});
-
-app.get("/spies/:id", async (req, res) => {
-  const id = req.params.id;
-  try {
-    const numberId = Number(id);
-    const result = await getSpyItem(numberId);
-
-    if (!result) {
-      return res.status(StatusCodes.NOT_FOUND).json({
-        message: "Spy item not found",
-      });
-    }
-
-    return res.status(StatusCodes.OK).json({ result });
-  } catch (error) {
-    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
-      message:
-        error instanceof Error ? error.message : "Failed to find spy item",
-    });
-  }
-});
-
-app.get("/spies", async (req, res) => {
-  try {
-    const result = await getSpyItems();
-    return res.status(StatusCodes.OK).json({ result });
-  } catch (error) {
-    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
-      message:
-        error instanceof Error ? error.message : "No spy items available",
-    });
-  }
-});
-
-app.post("/test-job-scheduler/:id", async (req, res) => {
-  const spyItemId = req.params.id;
-
-  try {
-    const spyItem = await getSpyItem(Number(spyItemId));
-    if (!spyItem?.id) {
-      return res.status(StatusCodes.NOT_FOUND).json({
-        message: "Spy item not found",
-      });
-    }
-    return res.status(StatusCodes.OK).json({
-      message: "Created spy job",
-    });
-  } catch (error) {
-    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
-      message: error instanceof Error ? error.message : "Failed to add job",
-    });
-  }
-});
-
-app.post("/test-price-drop-notification", async (req, res) => {
-  const { itemId, priceDrop } = req.body;
-
-  try {
-    const job = await AddPriceDropNotificationJob({
-      itemId,
-      priceDrop,
-      userId: LOCAL_USER_ID,
-    });
-    return res.status(StatusCodes.ACCEPTED).json({
-      message: "Price-drop notification job enqueued",
-      jobId: job.id,
-    });
-  } catch (error) {
-    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
-      message:
-        error instanceof Error
-          ? error.message
-          : "Failed to enqueue price-drop notification",
-    });
-  }
-});
-
-app.post("/test-price", async (req, res) => {
-  const url = req.body.url;
-  try {
-    const result = await getPriceExtraction(url);
-    return res.status(StatusCodes.OK).json({ result });
-  } catch (error) {
-    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
-      message: error instanceof Error ? error.message : "Failed to add job",
-    });
-  }
-});
+app.use("/", rootRouter);
+app.use("/spies", spiesRouter);
+app.use("/test-job-scheduler", testJobSchedulerRouter);
+app.use("/test-price-drop-notification", testPriceDropNotificationRouter);
+app.use("/test-price", testPriceRouter);
 
 server.listen(3000, () => {
   console.log("Server running on port 3000");
