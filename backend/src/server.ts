@@ -5,7 +5,10 @@ import { StatusCodes } from "http-status-codes";
 import { createSpyItem, getSpyItem, getSpyItems } from "./spyService.js";
 import { getPriceExtraction, getSpyExtraction } from "./cheerio.js";
 import type { SpyItem } from "./cheerio.js";
-import { UpsertSpyJob } from "./bullmq/jobs/jobs.js";
+import {
+  AddPriceDropNotificationJob,
+  UpsertSpyJob,
+} from "./bullmq/jobs/jobs.js";
 import { initializeIo } from "./io.js";
 
 const app = express();
@@ -110,6 +113,29 @@ app.post("/test-job-scheduler/:id", async (req, res) => {
   }
 });
 
+app.post("/test-price-drop-notification", async (req, res) => {
+  const { itemId, priceDrop } = req.body;
+
+  try {
+    const job = await AddPriceDropNotificationJob({
+      itemId,
+      priceDrop,
+      userId: LOCAL_USER_ID,
+    });
+    return res.status(StatusCodes.ACCEPTED).json({
+      message: "Price-drop notification job enqueued",
+      jobId: job.id,
+    });
+  } catch (error) {
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      message:
+        error instanceof Error
+          ? error.message
+          : "Failed to enqueue price-drop notification",
+    });
+  }
+});
+
 app.post("/test-price", async (req, res) => {
   const url = req.body.url;
   try {
@@ -128,7 +154,7 @@ server.listen(3000, () => {
 
 io.on("connection", (socket) => {
   console.log("a user connected");
-  const userId = "2";
+  const userId = LOCAL_USER_ID;
   socket.join(userId);
 
   socket.on("disconnect", () => {
