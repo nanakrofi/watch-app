@@ -3,9 +3,9 @@ import { StatusCodes } from "http-status-codes";
 import { AddPriceDropNotificationJob } from "../bullmq/jobs/jobs.js";
 import { LOCAL_USER_ID } from "../constants.js";
 
-const router = express.Router();
+export const testPriceDropNotificationRouter = express.Router();
 
-router.post("/", async (req, res) => {
+testPriceDropNotificationRouter.post("/", async (req, res) => {
   const { itemId, priceDrop } = req.body;
 
   try {
@@ -28,4 +28,3 @@ router.post("/", async (req, res) => {
   }
 });
 
-export default router;

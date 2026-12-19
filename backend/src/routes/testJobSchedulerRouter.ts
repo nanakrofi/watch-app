@@ -2,9 +2,9 @@ import express from "express";
 import { StatusCodes } from "http-status-codes";
 import { getSpyItem } from "../spyService.js";
 
-const router = express.Router();
+export const testJobSchedulerRouter = express.Router();
 
-router.post("/:id", async (req, res) => {
+testJobSchedulerRouter.post("/:id", async (req, res) => {
   const spyItemId = req.params.id;
 
   try {
@@ -24,4 +24,3 @@ router.post("/:id", async (req, res) => {
   }
 });
 
-export default router;

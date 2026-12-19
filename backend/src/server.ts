@@ -3,11 +3,11 @@ import cors from "cors";
 import { createServer } from "node:http";
 import { initializeIo } from "./io.js";
 import { LOCAL_USER_ID } from "./constants.js";
-import rootRouter from "./routes/rootRouter.js";
-import spiesRouter from "./routes/spiesRouter.js";
-import testJobSchedulerRouter from "./routes/testJobSchedulerRouter.js";
-import testPriceDropNotificationRouter from "./routes/testPriceDropNotificationRouter.js";
-import testPriceRouter from "./routes/testPriceRouter.js";
+import { rootRouter } from "./routes/rootRouter.js";
+import { spiesRouter } from "./routes/spiesRouter.js";
+import { testJobSchedulerRouter } from "./routes/testJobSchedulerRouter.js";
+import { testPriceDropNotificationRouter } from "./routes/testPriceDropNotificationRouter.js";
+import { testPriceRouter } from "./routes/testPriceRouter.js";
 
 const app = express();
 const server = createServer(app);

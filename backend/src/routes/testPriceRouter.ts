@@ -2,9 +2,9 @@ import express from "express";
 import { StatusCodes } from "http-status-codes";
 import { getPriceExtraction } from "../cheerio.js";
 
-const router = express.Router();
+export const testPriceRouter = express.Router();
 
-router.post("/", async (req, res) => {
+testPriceRouter.post("/", async (req, res) => {
   const url = req.body.url;
   try {
     const result = await getPriceExtraction(url);
@@ -16,4 +16,3 @@ router.post("/", async (req, res) => {
   }
 });
 
-export default router;

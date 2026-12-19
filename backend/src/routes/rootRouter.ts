@@ -1,9 +1,7 @@
 import express from "express";
 
-const router = express.Router();
+export const rootRouter = express.Router();
 
-router.get("/", (_req, res) => {
+rootRouter.get("/", (_req, res) => {
   res.json({ message: "Hello from Express + TypeScript!" });
 });
-
-export default router;

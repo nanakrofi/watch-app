@@ -6,9 +6,9 @@ import type { SpyItem } from "../cheerio.js";
 import { UpsertSpyJob } from "../bullmq/jobs/jobs.js";
 import { LOCAL_USER_ID } from "../constants.js";
 
-const router = express.Router();
+export const spiesRouter = express.Router();
 
-router.post("/preview", async (req, res) => {
+spiesRouter.post("/preview", async (req, res) => {
   try {
     const { url } = req.body;
     console.log(url);
@@ -22,7 +22,7 @@ router.post("/preview", async (req, res) => {
   }
 });
 
-router.post("/", async (req, res) => {
+spiesRouter.post("/", async (req, res) => {
   const spyItem: SpyItem & { url: string } = req.body;
   try {
     const result = await createSpyItem(spyItem, LOCAL_USER_ID);
@@ -41,7 +41,7 @@ router.post("/", async (req, res) => {
   }
 });
 
-router.get("/:id", async (req, res) => {
+spiesRouter.get("/:id", async (req, res) => {
   const id = req.params.id;
   try {
     const numberId = Number(id);
@@ -62,7 +62,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-router.get("/", async (_req, res) => {
+spiesRouter.get("/", async (_req, res) => {
   try {
     const result = await getSpyItems();
     return res.status(StatusCodes.OK).json({ result });
@@ -74,4 +74,3 @@ router.get("/", async (_req, res) => {
   }
 });
 
-export default router;
