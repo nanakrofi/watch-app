@@ -37,3 +37,7 @@ export const createPriceLog = (
     conflictOn: ["jobId"],
   });
 };
+
+export function sum(a: number, b: number) {
+  return a + b;
+}
