@@ -6,15 +6,11 @@ import { createSpyItem, getSpyItem, getSpyItems } from "./spyService.js";
 import { getPriceExtraction, getSpyExtraction } from "./cheerio.js";
 import type { SpyItem } from "./cheerio.js";
 import { UpsertSpyJob } from "./bullmq/jobs/jobs.js";
-import { Server } from "socket.io";
+import { initializeIo } from "./io.js";
 
 const app = express();
 const server = createServer(app);
-export const io = new Server(server, {
-  cors: {
-    origin: "http://localhost:5173",
-  },
-});
+export const io = initializeIo(server);
 export const LOCAL_USER_ID = "1";
 
 app.use(
