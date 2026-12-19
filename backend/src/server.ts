@@ -5,9 +5,7 @@ import { initializeIo } from "./io.js";
 import { LOCAL_USER_ID } from "./constants.js";
 import { rootRouter } from "./routes/rootRouter.js";
 import { spiesRouter } from "./routes/spiesRouter.js";
-import { testJobSchedulerRouter } from "./routes/testJobSchedulerRouter.js";
-import { testPriceDropNotificationRouter } from "./routes/testPriceDropNotificationRouter.js";
-import { testPriceRouter } from "./routes/testPriceRouter.js";
+import { testRouter } from "./routes/testRouter.js";
 
 const app = express();
 const server = createServer(app);
@@ -23,9 +21,7 @@ app.use(express.json());
 
 app.use("/", rootRouter);
 app.use("/spies", spiesRouter);
-app.use("/test-job-scheduler", testJobSchedulerRouter);
-app.use("/test-price-drop-notification", testPriceDropNotificationRouter);
-app.use("/test-price", testPriceRouter);
+app.use("/", testRouter);
 
 server.listen(3000, () => {
   console.log("Server running on port 3000");
