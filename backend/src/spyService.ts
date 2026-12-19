@@ -1,8 +1,6 @@
 import type { SpyItem } from "./cheerio.js";
 import { db } from "./prisma/db.js";
 import { randomUUID } from "node:crypto";
-import { io } from "./server.js";
-import { it } from "node:test";
 
 export const createSpyItem = (spyItem: SpyItem, userId: string) => {
   return db.orm.public.SpyItem.create({
