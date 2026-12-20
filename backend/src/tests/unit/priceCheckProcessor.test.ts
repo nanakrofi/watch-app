@@ -72,10 +72,6 @@ test("processes a price drop by logging it, updating the schedule, and enqueuing
     },
   };
 
-  const resolvedMockValue = {
-    newPrice: "100",
-    originalSpyPrice: "200",
-  };
   const upsertJobSchedulerSpy = vi
     .spyOn(priceCheckQueue, "upsertJobScheduler")
     .mockResolvedValue(undefined as never);
