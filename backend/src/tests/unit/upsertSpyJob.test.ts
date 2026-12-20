@@ -9,7 +9,7 @@ afterEach(() => {
 test("upsert spy job passes scheduler data to BullMQ", async () => {
   const upsertJobSchedulerSpy = vi
     .spyOn(priceCheckQueue, "upsertJobScheduler")
-    .mockResolvedValue(undefined as never );
+    .mockResolvedValue(undefined as never);
 
   const spyData = {
     spyPrice: "200",
