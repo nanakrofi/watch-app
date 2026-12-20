@@ -21,7 +21,7 @@ test("upsert spy job passes scheduler data to BullMQ", async () => {
   expect(addNotificationJobSpy).toHaveBeenCalledWith("price-drop", data);
 });
 
-test("throws error when on notification job failire", async () => {
+test("throws error when on notification job failure", async () => {
   const mockReject = new Error("mock reject");
   const addNotificationJobSpy = vi
     .spyOn(priceDropNotificationQueue, "add")
