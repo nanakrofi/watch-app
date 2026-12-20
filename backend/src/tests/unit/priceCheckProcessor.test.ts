@@ -57,6 +57,7 @@ test("bull mq throws an error when upsert job goes wrong", async () => {
     .mockRejectedValue(error);
 
   await expect(priceCheckJobProcessor(job)).rejects.toThrow(error);
+  expect(upsertJobSchedulerSpy).toHaveBeenCalled();
 });
 
 test("processes a price drop by logging it, updating the schedule, and enqueuing a notification", async () => {
