@@ -38,8 +38,7 @@ test("processor does not create price log without job id", async () => {
     "Cannot create a price log without a BullMQ job ID",
   );
 });
-
-test("bull mq throws an error when upsert job goes wrong", async () => {
+test("throws an error when updating the spy job schedule fails", async () => {
   vi.mocked(getPriceExtraction).mockResolvedValue("100");
 
   const job = {
