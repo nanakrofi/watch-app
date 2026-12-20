@@ -1,27 +1,11 @@
-import express from "express";
-import cors from "cors";
 import { createServer } from "node:http";
 import { initializeIo } from "./io.js";
 import { LOCAL_USER_ID } from "./constants.js";
-import { rootRouter } from "./routes/rootRouter.js";
-import { spiesRouter } from "./routes/spiesRouter.js";
-import { testRouter } from "./routes/testRouter.js";
+import { app } from "./app.js";
 
-const app = express();
 const server = createServer(app);
 export const io = initializeIo(server);
 export { LOCAL_USER_ID };
-
-app.use(
-  cors({
-    origin: "http://localhost:5173",
-  }),
-);
-app.use(express.json());
-
-app.use("/", rootRouter);
-app.use("/spies", spiesRouter);
-app.use("/", testRouter);
 
 server.listen(3000, () => {
   console.log("Server running on port 3000");

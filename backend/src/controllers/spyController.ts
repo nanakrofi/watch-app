@@ -39,7 +39,7 @@ export const createSpy = async (req: Request, res: Response) => {
   }
 };
 
-export const getSpyById = async (req: Request, res: Response) => {
+export const getSpyItemById = async (req: Request, res: Response) => {
   const id = req.params.id;
   try {
     const numberId = Number(id);
