@@ -1,4 +1,8 @@
 // use prisma-8
+capabilities {
+  +postgres18
+  +postgresDriver
+}
 
 model SpyItem {
   id           Int        @id @default(autoincrement())

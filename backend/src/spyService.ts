@@ -1,3 +1,4 @@
+import { BigNumber } from "@prisma/orm-postgres/contract-types";
 import type { SpyItem } from "./cheerio.js";
 import { db } from "./prisma/db.js";
 import { randomUUID } from "node:crypto";
@@ -28,13 +29,14 @@ export const getSpyItems = () => {
 };
 
 export const createPriceLog = (
-  spyItemId: number,
-  price: string,
   jobId: string,
+  price: BigNumber,
+  spyItemId: number,
 ) => {
-  return db.orm.public.PriceLog.createAll([{ jobId, price, spyItemId }], {
-    onConflict: "skip",
-    conflictOn: ["jobId"],
+  return db.orm.public.PriceLog.create({
+    jobId,
+    price,
+    spyItemId,
   });
 };
 

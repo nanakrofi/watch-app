@@ -1,3 +1,4 @@
+import { BigNumber } from "@prisma/orm-postgres/contract-types";
 import * as cheerio from "cheerio";
 import type { ProductGroup } from "schema-dts";
 
@@ -10,7 +11,7 @@ export interface SpyItem {
   name: string;
   brand: string | null;
   productGroupId: string;
-  price: string;
+  price: BigNumber;
   currency: string;
   url: string;
 }

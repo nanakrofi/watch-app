@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1",
+  "formatVersion": 1,
   "targetFamily": "sql",
   "target": "postgres",
-  "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
+  "profileHash": "275f3d977a08ec4af99e1511c6bd8f5952dd7067415aec786bf57ac960917f43",
   "roots": {
     "PriceLog": {
       "model": "PriceLog",
@@ -410,10 +410,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "e71f6fdcfdf74e8d90de7f8eb70673a5534815f7dae05a3152291b959c2a0c91"
+    "storageHash": "2cd5d9d38547ffa5485273a6485700283e91157c77d38dc8df90842e47c9fe18"
   },
   "execution": {
-    "executionHash": "67ded2fed94da71a1f97336b6734e6bffd997a8c65e3fed6ddb6e89f835ee477",
+    "executionHash": "697c0a24a73d16a75d59836966df9892daf85a20f90e2161cfa8dfc420e3aaef",
     "mutations": {
       "defaults": [
         {
@@ -468,37 +468,27 @@
       ]
     }
   },
-  "capabilities": {
-    "postgres": {
-      "distinctOn": true,
-      "forKeyShare": true,
-      "forNoKeyUpdate": true,
-      "jsonAgg": true,
-      "lateral": true,
-      "limit": true,
-      "orderBy": true,
-      "returning": true
-    },
-    "sql": {
-      "checkConstraint": true,
-      "defaultInInsert": true,
-      "enums": true,
-      "forShare": true,
-      "forUpdate": true,
-      "insertOnConflictSkip": true,
-      "insertOnConflictTarget": true,
-      "insertOnConflictWithoutTarget": true,
-      "jsonAgg": true,
-      "jsonAggWithoutTruncation": true,
-      "lateral": true,
-      "lockNowait": true,
-      "lockOf": true,
-      "lockSkipLocked": true,
-      "outerReferencesInDerivedTables": true,
-      "returning": true,
-      "scalarList": true
-    }
-  },
+  "requiredCapabilities": [
+    "db.checkConstraint",
+    "db.defaultInInsert",
+    "db.distinctOn",
+    "db.forKeyShare",
+    "db.forNoKeyUpdate",
+    "db.forShare",
+    "db.forUpdate",
+    "db.insertOnConflictSkip",
+    "db.insertOnConflictTarget",
+    "db.insertOnConflictWithoutTarget",
+    "db.jsonAgg",
+    "db.jsonAggWithoutTruncation",
+    "db.lateral",
+    "db.lockNowait",
+    "db.lockOf",
+    "db.lockSkipLocked",
+    "db.outerReferencesInDerivedTables",
+    "db.returning",
+    "db.scalarList"
+  ],
   "extensions": {},
   "meta": {},
   "_generated": {
