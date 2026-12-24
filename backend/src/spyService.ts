@@ -28,8 +28,8 @@ export const createPriceLog = (
   price: string,
   jobId: string,
 ) => {
-  return db.orm.public.PriceLog.createAll(
-    [{ jobId, price, spyItemId }],
-    { onConflict: "skip", conflictOn: ["jobId"] },
-  );
+  return db.orm.public.PriceLog.createAll([{ jobId, price, spyItemId }], {
+    onConflict: "skip",
+    conflictOn: ["jobId"],
+  });
 };

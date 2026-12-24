@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+coverage/
+
+# Prisma migrations and snapshots
+migrations/
+
+# Generated Prisma contract files
+src/prisma/contract.d.ts
+src/prisma/contract.json
+
+# Environment files
+.env*

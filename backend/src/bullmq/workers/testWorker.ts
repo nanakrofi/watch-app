@@ -1,7 +1,4 @@
-import type {
-  TestJobData,
-  TestJobResult,
-} from "../queues/testQueue.js";
+import type { TestJobData, TestJobResult } from "../queues/testQueue.js";
 import { opts, Worker } from "../config/postgres.js";
 
 const worker = new Worker<TestJobData, TestJobResult>(
