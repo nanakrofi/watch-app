@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1",
+  "formatVersion": 1,
   "targetFamily": "sql",
   "target": "postgres",
-  "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
+  "profileHash": "920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7",
   "roots": {
     "PriceLog": {
       "model": "PriceLog",
@@ -46,7 +46,7 @@
               "price": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/numeric@1",
+                  "codecId": "pg/numeric-bignumber@1",
                   "kind": "scalar"
                 }
               },
@@ -162,7 +162,7 @@
               "startedPrice": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/numeric@1",
+                  "codecId": "pg/numeric-bignumber@1",
                   "kind": "scalar"
                 }
               },
@@ -177,6 +177,13 @@
                 }
               },
               "url": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "userId": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
@@ -235,6 +242,9 @@
                 },
                 "url": {
                   "column": "url"
+                },
+                "userId": {
+                  "column": "userId"
                 }
               },
               "namespaceId": "public",
@@ -279,7 +289,7 @@
                   "nullable": false
                 },
                 "price": {
-                  "codecId": "pg/numeric@1",
+                  "codecId": "pg/numeric-bignumber@1",
                   "dataType": "pg/numeric",
                   "nullable": false
                 },
@@ -387,7 +397,7 @@
                   "nullable": false
                 },
                 "startedPrice": {
-                  "codecId": "pg/numeric@1",
+                  "codecId": "pg/numeric-bignumber@1",
                   "dataType": "pg/numeric",
                   "nullable": false
                 },
@@ -403,6 +413,11 @@
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
+                },
+                "userId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
                 }
               },
               "foreignKeys": [],
@@ -415,12 +430,12 @@
               "uniques": [
                 {
                   "columns": [
-                    "sku"
+                    "jobId"
                   ]
                 },
                 {
                   "columns": [
-                    "jobId"
+                    "sku"
                   ]
                 }
               ]
@@ -431,10 +446,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "2ed5c2c9e3dab95747b0cab7bcd8b95ef4cae6e1ab30585883d5630802afe7b9"
+    "storageHash": "f8d01e2107c3f1c27b9e22344b365aff5689b9bdf5032941690c4a2855b1ac02"
   },
   "execution": {
-    "executionHash": "67ded2fed94da71a1f97336b6734e6bffd997a8c65e3fed6ddb6e89f835ee477",
+    "executionHash": "697c0a24a73d16a75d59836966df9892daf85a20f90e2161cfa8dfc420e3aaef",
     "mutations": {
       "defaults": [
         {
@@ -489,37 +504,31 @@
       ]
     }
   },
-  "capabilities": {
-    "postgres": {
-      "distinctOn": true,
-      "forKeyShare": true,
-      "forNoKeyUpdate": true,
-      "jsonAgg": true,
-      "lateral": true,
-      "limit": true,
-      "orderBy": true,
-      "returning": true
-    },
-    "sql": {
-      "checkConstraint": true,
-      "defaultInInsert": true,
-      "enums": true,
-      "forShare": true,
-      "forUpdate": true,
-      "insertOnConflictSkip": true,
-      "insertOnConflictTarget": true,
-      "insertOnConflictWithoutTarget": true,
-      "jsonAgg": true,
-      "jsonAggWithoutTruncation": true,
-      "lateral": true,
-      "lockNowait": true,
-      "lockOf": true,
-      "lockSkipLocked": true,
-      "outerReferencesInDerivedTables": true,
-      "returning": true,
-      "scalarList": true
-    }
-  },
+  "requiredCapabilities": [
+    "conn.interactiveTransactions",
+    "db.checkConstraint",
+    "db.defaultInInsert",
+    "db.distinctOn",
+    "db.forKeyShare",
+    "db.forNoKeyUpdate",
+    "db.forShare",
+    "db.forUpdate",
+    "db.fullJoin",
+    "db.indexNullsOrder",
+    "db.insertOnConflictSkip",
+    "db.insertOnConflictTarget",
+    "db.insertOnConflictWithoutTarget",
+    "db.jsonAgg",
+    "db.jsonAggWithoutTruncation",
+    "db.lateral",
+    "db.lockNowait",
+    "db.lockOf",
+    "db.lockSkipLocked",
+    "db.outerReferencesInDerivedTables",
+    "db.returning",
+    "db.rightJoin",
+    "db.scalarList"
+  ],
   "extensions": {},
   "meta": {},
   "_generated": {

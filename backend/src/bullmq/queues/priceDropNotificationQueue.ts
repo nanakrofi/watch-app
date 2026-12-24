@@ -3,13 +3,10 @@ import { opts, Queue } from "../config/postgres.js";
 export interface PriceDropNotificationJobData {
   priceDrop: string;
   itemId: number;
-}
-
-export interface PriceDropNotificationJobResult {
-  data: string;
+  userId: string;
 }
 
 export const priceDropNotificationQueue = new Queue<
   PriceDropNotificationJobData,
-  PriceDropNotificationJobResult
+  void
 >("price-drop-notification-queue", opts);

@@ -15,13 +15,19 @@ export const SpyDashboard = () => {
     queryFn: getSpyItems,
   });
   useEffect(() => {
-    const onPriceReductionEvent = (data: string) => {
+    const onPriceDropEvent = (data: {
+      priceDrop: string;
+      itemName: string;
+    }) => {
       console.log(data);
-      toaster.create({ title: "New price update!!" });
+      toaster.create({
+        title: "New price update!!",
+        description: `${data.itemName} dropped to ${data.priceDrop}`,
+      });
     };
-    socket.on("price-reduction", onPriceReductionEvent);
+    socket.on("price-drop", onPriceDropEvent);
     return () => {
-      socket.off("price-reduction", onPriceReductionEvent);
+      socket.off("price-drop", onPriceDropEvent);
     };
   }, []);
 
