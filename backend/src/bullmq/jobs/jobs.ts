@@ -23,11 +23,18 @@ export const UpsertSpyJob = (spyData: PriceCheckJobData) => {
   );
 };
 
-export const AddPriceDropNotificationJob = (
+export const AddPriceDropNotificationJob = async (
   data: PriceDropNotificationJobData,
 ) => {
-  return priceDropNotificationQueue.add("price-drop", {
-    itemId: data.itemId,
-    priceDrop: data.priceDrop,
-  });
+  try {
+    return await priceDropNotificationQueue.add("price-drop", {
+      itemId: data.itemId,
+      priceDrop: data.priceDrop,
+      userId: data.userId,
+    });
+  } catch (error) {
+    throw new Error("Failed to enqueue the price-drop notification", {
+      cause: error,
+    });
+  }
 };

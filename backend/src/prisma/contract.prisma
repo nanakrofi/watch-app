@@ -1,4 +1,8 @@
 // use prisma-8
+capabilities {
+  +postgres18
+  +postgresDriver
+}
 
 model SpyItem {
   id           Int        @id @default(autoincrement())
@@ -13,6 +17,7 @@ model SpyItem {
   priceLogs    PriceLog[]?
   createdAt    DateTime   @default(now()) @onCreate(now())
   updatedAt    temporal.UpdatedAt
+  userId       String
 }
 
 model PriceLog {

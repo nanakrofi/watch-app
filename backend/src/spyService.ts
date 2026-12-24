@@ -1,9 +1,10 @@
+import { BigNumber } from "@prisma/orm-postgres/contract-types";
 import type { SpyItem } from "./cheerio.js";
-import { db } from "./prisma/db.js";
+import { prisma } from "./prisma/db.js";
 import { randomUUID } from "node:crypto";
 
-export const createSpyItem = (spyItem: SpyItem) => {
-  return db.orm.public.SpyItem.create({
+export const createSpyItem = (spyItem: SpyItem, userId: string) => {
+  return prisma.orm.public.SpyItem.create({
     name: spyItem.name,
     sku: spyItem.productGroupId,
     image: spyItem.image,
@@ -12,24 +13,29 @@ export const createSpyItem = (spyItem: SpyItem) => {
     startedPrice: spyItem.price,
     url: spyItem.url,
     jobId: randomUUID(),
+    userId,
   });
 };
 
 export const getSpyItem = (id: number) => {
-  return db.orm.public.SpyItem.where({ id }).first();
+  return prisma.orm.public.SpyItem.where({ id }).first();
+};
+export const getSpyItemByUser = (id: number, userId: string) => {
+  return prisma.orm.public.SpyItem.where({ userId, id }).first();
 };
 
 export const getSpyItems = () => {
-  return db.orm.public.SpyItem.all();
+  return prisma.orm.public.SpyItem.all();
 };
 
 export const createPriceLog = (
-  spyItemId: number,
-  price: string,
   jobId: string,
+  price: BigNumber,
+  spyItemId: number,
 ) => {
-  return db.orm.public.PriceLog.createAll(
-    [{ jobId, price, spyItemId }],
-    { onConflict: "skip", conflictOn: ["jobId"] },
-  );
+  return prisma.orm.public.PriceLog.create({
+    jobId,
+    price,
+    spyItemId,
+  });
 };
