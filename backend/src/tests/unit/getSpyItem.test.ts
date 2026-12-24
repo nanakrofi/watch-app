@@ -2,6 +2,7 @@ import request from "supertest";
 import { expect, test, vi } from "vitest";
 import { app } from "../../app";
 import { getSpyItem } from "../../spyService";
+import BigNumber from "bignumber.js";
 vi.mock(import("../../spyService"), () => ({
   getSpyItem: vi.fn(),
   createPriceLog: vi.fn(),
@@ -19,7 +20,7 @@ test("Getting spy item", async () => {
     image: null,
     brand: null,
     currency: null,
-    startedPrice: "10",
+    startedPrice: BigNumber(10),
     createdAt: new Date(),
     updatedAt: new Date(),
     userId: "1",

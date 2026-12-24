@@ -1,6 +1,16 @@
-import { expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { isPriceDrop } from "../../priceComparison.js";
 
-test("detects when the fetched price is lower than the saved price", () => {
-  expect(isPriceDrop("100", "200")).toBe(true);
+describe("isPriceDrop", () => {
+  test.for([
+    { fetchedPrice: "100", originalPrice: "200", expected: true },
+    { fetchedPrice: "100", originalPrice: "100", expected: false },
+    { fetchedPrice: "300", originalPrice: "100", expected: false },
+  ])(
+    "should succeed when fetched price is $fetchedPrice and original price is $originalPrice",
+    ({ fetchedPrice, originalPrice, expected }) => {
+      expect(isPriceDrop(fetchedPrice, originalPrice)).toBe(expected);
+    },
+  );
 });
+//check how to combine with inline

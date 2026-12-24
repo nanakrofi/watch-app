@@ -4,7 +4,8 @@ import { app } from "../../app";
 import { getSpyItemByUser } from "../../spyService";
 import { PriceDropProcessor } from "../../bullmq/workers/priceDropProcecssor";
 import * as module from "../../priceDropNotifications";
-import { MessageCircleAlertIcon } from "lucide-react";
+import BigNumber from "bignumber.js";
+
 vi.mock(import("../../spyService"), () => ({
   getSpyItemByUser: vi.fn(),
 }));
@@ -27,7 +28,7 @@ test("Worker emits socket with correct data", async () => {
     image: null,
     brand: null,
     currency: null,
-    startedPrice: "10",
+    startedPrice: BigNumber(10),
     createdAt: new Date(),
     updatedAt: new Date(),
     userId: "1",

@@ -1,10 +1,10 @@
 import { BigNumber } from "@prisma/orm-postgres/contract-types";
 import type { SpyItem } from "./cheerio.js";
-import { db } from "./prisma/db.js";
+import { prisma } from "./prisma/db.js";
 import { randomUUID } from "node:crypto";
 
 export const createSpyItem = (spyItem: SpyItem, userId: string) => {
-  return db.orm.public.SpyItem.create({
+  return prisma.orm.public.SpyItem.create({
     name: spyItem.name,
     sku: spyItem.productGroupId,
     image: spyItem.image,
@@ -18,14 +18,14 @@ export const createSpyItem = (spyItem: SpyItem, userId: string) => {
 };
 
 export const getSpyItem = (id: number) => {
-  return db.orm.public.SpyItem.where({ id }).first();
+  return prisma.orm.public.SpyItem.where({ id }).first();
 };
 export const getSpyItemByUser = (id: number, userId: string) => {
-  return db.orm.public.SpyItem.where({ userId, id }).first();
+  return prisma.orm.public.SpyItem.where({ userId, id }).first();
 };
 
 export const getSpyItems = () => {
-  return db.orm.public.SpyItem.all();
+  return prisma.orm.public.SpyItem.all();
 };
 
 export const createPriceLog = (
@@ -33,7 +33,7 @@ export const createPriceLog = (
   price: BigNumber,
   spyItemId: number,
 ) => {
-  return db.orm.public.PriceLog.create({
+  return prisma.orm.public.PriceLog.create({
     jobId,
     price,
     spyItemId,
