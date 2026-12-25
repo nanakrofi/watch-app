@@ -8,6 +8,7 @@ defaults:
 
 jobs:
   quality:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - name: "Install Node"
