@@ -13,5 +13,11 @@ migrations/
 src/prisma/contract.d.ts
 src/prisma/contract.json
 
+# Agent skills and documentation
+.agents/
+.claude/
+.cursor/
+.devin/
+
 # Environment files
 .env*

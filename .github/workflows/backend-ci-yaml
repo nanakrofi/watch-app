@@ -1,0 +1,22 @@
+name: "Backend CI"
+on:
+  pull_request:
+
+defaults:
+  run:
+    working-directory: backend
+
+jobs:
+  quality:
+    steps:
+      - uses: actions/checkout@v5
+      - name: "Install Node"
+        uses: actions/setup-node@v6
+        with:
+          node-version: "20.x"
+      - name: "Install Deps"
+        run: npm install
+      - name: "Prettier"
+        run: npx prettier --check .
+  test:
+  build:

@@ -11,7 +11,7 @@ import { isPriceDrop } from "../../priceComparison.js";
 
 // Keep job processing independently testable without constructing a live BullMQ worker.
 export const priceCheckJobProcessor = async (
-//fix this!!
+  //fix this!!
   job: Pick<Job<PriceCheckJobData, PriceCheckJobResult>, "id" | "data">,
 ) => {
   const { url, spyPrice } = job.data;
