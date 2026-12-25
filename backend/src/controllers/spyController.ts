@@ -5,6 +5,7 @@ import type { SpyItem } from "../cheerio.js";
 import { UpsertSpyJob } from "../bullmq/jobs/jobs.js";
 import { LOCAL_USER_ID } from "../constants.js";
 import { createSpyItem, getSpyItem, getSpyItems } from "../spyService.js";
+import BigNumber from "bignumber.js";
 
 export const getSpyPreview = async (req: Request, res: Response) => {
   try {
@@ -26,7 +27,7 @@ export const createSpy = async (req: Request, res: Response) => {
     const result = await createSpyItem(spyItem, LOCAL_USER_ID);
     await UpsertSpyJob({
       itemId: result?.id,
-      spyPrice: result.startedPrice,
+      spyPrice: BigNumber(result.startedPrice),
       jobSchedulerId: result.jobId,
       url: spyItem.url,
     });
