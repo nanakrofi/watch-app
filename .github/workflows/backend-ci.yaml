@@ -19,3 +19,8 @@ jobs:
         run: npm install
       - name: "Prettier"
         run: npx prettier --check .
+      - name: "Eslint"
+        run: npx eslint .
+
+  tests:
+    uses: ./.github/workflows/backend-tests.yaml
