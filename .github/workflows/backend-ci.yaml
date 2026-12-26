@@ -23,6 +23,11 @@ jobs:
         run: npx prettier --check .
       - name: "Eslint"
         run: npx eslint .
+      - name: Build application
+        run: npm run build
+
+      - name: Build Docker image
+        run: docker compose build
 
   tests:
     uses: ./.github/workflows/backend-tests.yaml
