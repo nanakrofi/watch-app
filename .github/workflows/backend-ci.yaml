@@ -22,7 +22,7 @@ jobs:
       - name: "Prettier"
         run: npx prettier --check .
       - name: "Eslint"
-        run: npx eslint .
+        run: npm run lint
       - name: Build application
         run: npm run build
 
