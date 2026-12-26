@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: "20.x"
       - name: "Install Deps"
-        run: npm install
+        run: npm ci
       - name: "Prettier"
         run: npx prettier --check .
       - name: "Eslint"
