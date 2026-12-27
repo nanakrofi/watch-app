@@ -1,4 +1,4 @@
-import { beforeEach, expect, test, vi } from "vitest";
+import { expect, test, vi } from "vitest";
 import { getPriceExtraction } from "../../cheerio.js";
 import { createPriceLog } from "../../spyService.js";
 import { AddPriceDropNotificationJob } from "../../bullmq/jobs/jobs.js";

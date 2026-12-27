@@ -5,7 +5,6 @@ import type { Contract } from "./contract.d.js";
 import contractJson from "./contract.json" with { type: "json" };
 
 export const contract = contractFromJson<Contract>(contractJson);
-
 export const prisma = postgres({
   contract,
   url: process.env["DATABASE_URL"]!,
