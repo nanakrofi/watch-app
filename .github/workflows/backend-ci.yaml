@@ -20,7 +20,7 @@ jobs:
       - name: "Install Deps"
         run: npm ci
       - name: "Prettier"
-        run: npx prettier --check .
+        run: format:check
       - name: "Eslint"
         run: npm run lint
 

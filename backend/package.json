@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "format:check": "npx prettier --check",
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "contract:emit": "prisma contract emit",
     "db:migrate": "dotenv -e .env.development.local -- tsx src/bullmq/migrations/migrate.ts",
