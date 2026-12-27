@@ -1,6 +1,4 @@
-import request from "supertest";
 import { expect, test, vi } from "vitest";
-import { app } from "../../app";
 import { getSpyItemByUser } from "../../spyService";
 import { PriceDropProcessor } from "../../bullmq/workers/priceDropProcecssor";
 import * as module from "../../priceDropNotifications";
@@ -46,7 +44,6 @@ test("Worker emits socket with correct data", async () => {
 });
 
 test("processor throws when fail to find item for user", async () => {
-  const error = "Failed to enqueue the price-drop notification";
   vi.mocked(getSpyItemByUser).mockResolvedValue(undefined as never);
   await expect(PriceDropProcessor(job)).rejects.toThrow(
     new Error(

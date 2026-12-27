@@ -1,5 +1,4 @@
-import { PrismaClient } from "@prisma/client/extension";
-import { afterAll, beforeAll, beforeEach, expect, inject, test } from "vitest";
+import { beforeEach, expect, test } from "vitest";
 import { createSpyItem } from "../../spyService";
 import { SpyItem } from "../../cheerio";
 import resetDb from "../helpers/reset-db";
